@@ -1,0 +1,18 @@
+# Sessões locais do R e do RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+Rplots.pdf
+
+# Bibliotecas locais e arquivos intermediários
+/renv/library/
+/renv/staging/
+/curso/_site/
+*_cache/
+*.knit.md
+*.utf8.md
+
+# Os relatórios de exemplo já estão em docs/. Análises pessoais ficam locais.
+/resultados/

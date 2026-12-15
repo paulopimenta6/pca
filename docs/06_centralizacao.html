@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Levar a origem ao centro</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Levar a origem ao centro</h1>
+
+
+
+<p class="linha">
+Módulo 2 · Fundamentos estatísticos   /   Aula 06 de 24
+</p>
+<p><strong>Ao final desta aula</strong> você centralizará várias medidas
+sem alterar as distâncias entre indivíduos.</p>
+<p><strong>Ponto de partida</strong> Use as médias da aula 5. A primeira
+posição de cada par é o comprimento.</p>
+<p>Abra <a href="scripts/06_centralizacao.R">o script desta aula</a> no
+projeto. Execute os blocos na ordem, começando por
+<code>source("R/iniciar.R")</code> na raiz.</p>
+<div id="onde-fica-o-centro" class="section level2">
+<h2>Onde fica o centro?</h2>
+<p>O centroide tem uma coordenada por coluna. Comprimentos somam 30 e
+larguras somam 15. Divida por cinco para obter o ponto (6, 3). A folha A
+fica dois centímetros abaixo da média em cada medida.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(folhas)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(x)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>z <span class="ot">&lt;-</span> x</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(x))) {</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  z[, j] <span class="ot">&lt;-</span> x[, j] <span class="sc">-</span> mu[j]</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>}</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">print</span>(mu)</span></code></pre></div>
+<pre><code>## comprimento     largura 
+##           6           3</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">print</span>(z)</span></code></pre></div>
+<pre><code>##   comprimento largura
+## A          -2      -2
+## B          -1       0
+## C           0      -1
+## D           1       2
+## E           2       1</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colMeans</span>(z))</span></code></pre></div>
+<pre><code>## comprimento     largura 
+##           0           0</code></pre>
+<p>A fórmula
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z_{ij}=x_{ij}-\bar x_j</annotation></semantics></math>
+indica qual média usar. O índice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+percorre as medidas e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+identifica a folha. A média de cada coluna se torna zero porque a soma
+dos desvios é zero.</p>
+</div>
+<div id="três-conferências" class="section level2">
+<h2>Três conferências</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">all.equal</span>(z, <span class="fu">sweep</span>(x, <span class="dv">2</span>, mu, <span class="st">&quot;-&quot;</span>)))</span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">all.equal</span>(z, <span class="fu">scale</span>(x, <span class="at">scale =</span> <span class="cn">FALSE</span>), <span class="at">check.attributes =</span> <span class="cn">FALSE</span>))</span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">all.equal</span>(<span class="fu">dist</span>(x), <span class="fu">dist</span>(z)))</span></code></pre></div>
+<pre><code>## [1] &quot;Attributes: &lt; Component \&quot;call\&quot;: target, current do not match when deparsed &gt;&quot;</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">tema</span>()</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="at">asp =</span> <span class="dv">1</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">9</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">6</span>), <span class="at">col =</span> cores[<span class="dv">2</span>])</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">points</span>(z, <span class="at">col =</span> cores[<span class="dv">1</span>])</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="fu">arrows</span>(x[, <span class="dv">1</span>], x[, <span class="dv">2</span>], z[, <span class="dv">1</span>], z[, <span class="dv">2</span>], <span class="at">length =</span> .<span class="dv">07</span>)</span></code></pre></div>
+<p><img src="06_centralizacao_files/figure-html/conferir-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p><code>sweep</code> aplica a operação “−” ao longo da margem 2, isto
+é, colunas. <code>scale</code> também registra a média em um atributo. A
+terceira comparação verifica todas as distâncias. De fato
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>l</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">(x_i-\mu)-(x_l-\mu)=x_i-x_l</annotation></semantics></math>
+para qualquer par de linhas.</p>
+<p>Alterne a posição da origem e acompanhe a coordenada de A. Os eixos
+podem se reajustar. Use o desenho das setas como referência fixa.</p>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-70ffbb7833f29796bcf8" style="width:100%;height:655.5px;"></div>
+<script type="application/json" data-for="htmlwidget-70ffbb7833f29796bcf8">{"x":{"visdat":{"3f20cdcd4d":["function () ","plotlyVisDat"]},"cur_data":"3f20cdcd4d","attrs":{"3f20cdcd4d":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[4,5,6,7,8],"y":[1,3,2,5,4],"type":"scatter","mode":"markers","name":"Observações","visible":true,"text":["A","B","C","D","E"],"hoverinfo":"x+y+text+name","marker":{"size":9,"color":"#12665d"},"inherit":true},"3f20cdcd4d.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[-2,-1,0,1,2],"y":[-2,0,-1,2,1],"type":"scatter","mode":"markers","name":"Observações","visible":false,"text":["A","B","C","D","E"],"hoverinfo":"x+y+text+name","marker":{"size":9,"color":"#12665d"},"inherit":true}},"layout":{"margin":{"b":110,"l":60,"t":20,"r":10},"showlegend":false,"xaxis":{"domain":[0,1],"automargin":true,"title":"Comprimento"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Largura","scaleanchor":"x"},"sliders":[{"active":0,"steps":[{"label":"Original","value":"Original","method":"restyle","args":["visible",[true,false]]},{"label":"Centrada","value":"Centrada","method":"restyle","args":["visible",[false,true]]}],"y":-0.22,"currentvalue":{"prefix":"Dados • "}}],"hovermode":"closest"},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"data":[{"x":[4,5,6,7,8],"y":[1,3,2,5,4],"type":"scatter","mode":"markers","name":"Observações","visible":true,"text":["A","B","C","D","E"],"hoverinfo":["x+y+text+name","x+y+text+name","x+y+text+name","x+y+text+name","x+y+text+name"],"marker":{"color":"#12665d","size":9,"line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[-2,-1,0,1,2],"y":[-2,0,-1,2,1],"type":"scatter","mode":"markers","name":"Observações","visible":false,"text":["A","B","C","D","E"],"hoverinfo":["x+y+text+name","x+y+text+name","x+y+text+name","x+y+text+name","x+y+text+name"],"marker":{"color":"#12665d","size":9,"line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p><strong>Erro frequente.</strong> Arredondar a média antes da
+subtração deixa um resíduo sistemático. Mantenha todos os dígitos
+durante as contas. Use <code>round</code> ao imprimir.</p>
+<p><strong>Em resumo.</strong> Centrar permite tratar uma reta que
+atravessa a média como uma reta que passa pela origem.</p>
+</div>
+<div id="pratique" class="section level2">
+<h2>Pratique</h2>
+<p>Anote a previsão antes de rodar o código. Confira a justificativa
+depois de tentar.</p>
+<ol style="list-style-type: decimal">
+<li><p>Quais são as coordenadas de B após centrar?</p></li>
+<li><p>Como recuperar a tabela inicial?</p></li>
+<li><p>Qual é a distância de A a B antes e depois?</p></li>
+<li><p>A variância muda após centrar?</p></li>
+<li><p>Crie um caso em que arredondar seja prejudicial.</p></li>
+</ol>
+<details class="resposta">
+<summary>
+Conferir as cinco soluções comentadas
+</summary>
+<p><strong>1.</strong> Subtraia (6, 3) de (5, 3). O resultado é (−1,
+0).</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>z[<span class="st">&quot;B&quot;</span>, ]</span></code></pre></div>
+<pre><code>## comprimento     largura 
+##          -1           0</code></pre>
+<p><strong>2.</strong> Basta somar a mesma média a cada coluna.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">sweep</span>(z, <span class="dv">2</span>, mu, <span class="st">&quot;+&quot;</span>)</span></code></pre></div>
+<pre><code>##   comprimento largura
+## A           4       1
+## B           5       3
+## C           6       2
+## D           7       5
+## E           8       4</code></pre>
+<p><strong>3.</strong> Há uma unidade horizontal e duas verticais. A
+distância é a raiz de cinco em ambos os casos.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">dist</span>(x)[<span class="dv">1</span>], <span class="fu">dist</span>(z)[<span class="dv">1</span>])</span></code></pre></div>
+<pre><code>## [1] 2.2361 2.2361</code></pre>
+<p><strong>4.</strong> O cálculo da variância já desconta a média.
+Subtrair uma constante não o afeta.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">rbind</span>(<span class="fu">apply</span>(x, <span class="dv">2</span>, var), <span class="fu">apply</span>(z, <span class="dv">2</span>, var))</span></code></pre></div>
+<pre><code>##      comprimento largura
+## [1,]         2.5     2.5
+## [2,]         2.5     2.5</code></pre>
+<p><strong>5.</strong> A média de 1, 2 e 4 é 7/3. Subtrair 2,33 deixa
+cerca de 0,00333.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="fu">mean</span>(a <span class="sc">-</span> <span class="fu">round</span>(<span class="fu">mean</span>(a), <span class="dv">2</span>))</span></code></pre></div>
+<pre><code>## [1] 0.0033333</code></pre>
+</details>
+<p><strong>Para aprofundar</strong> · <a
+href="referencias.html#m2">Fontes do módulo 2</a> · <a
+href="glossario.html">Glossário</a> · <a
+href="apendices.html">Apêndices</a></p>
+<nav class="passos">
+<a href="05_variancia.html">← Medir a
+dispersão</a><a href="07_covariancia.html">Como duas medidas variam
+juntas →</a>
+</nav>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quantas flores foram reservadas por espécie?
+
+2. Qual é a diferença entre MSE e RMSE?
+
+3. Qual variável apresenta maior RMSE em cm no ajuste completo com dois eixos?
+
+4. Uma nova linha pode ser projetada sozinha?
+
+5. Reconstrua com quatro componentes.
+

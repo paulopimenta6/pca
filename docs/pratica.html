@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Laboratório de projetos</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Laboratório de projetos</h1>
+
+
+
+<p>Escolha uma análise. Escreva sua própria conclusão antes de ler a
+solução. Os três relatórios incluem tabelas, gráficos, métodos e
+informações da sessão R.</p>
+<div id="flores-sua-primeira-análise" class="section level2">
+<h2>Flores · Sua primeira análise</h2>
+<p>Reproduza a análise das 150 flores com as quatro medidas em
+centímetros. Descreva o papel da largura da sépala, compare a escala
+natural com a padronizada e verifique se a duplicação aparente muda a
+conclusão.</p>
+<p><a href="analise_iris.html">Abrir o relatório de iris</a> · <a
+href="17_exploracao.html">Rever a exploração</a></p>
+</div>
+<div id="qualidade-do-ar-projeto-final" class="section level2">
+<h2>Qualidade do ar · Projeto final</h2>
+<ol style="list-style-type: decimal">
+<li>Escreva uma pergunta sobre associações ambientais. Consulte a origem
+de cada coluna.</li>
+<li>Faça uma tabela com dias completos e incompletos por mês. Explique a
+representatividade de junho.</li>
+<li>Compare covariância e correlação. Declare uma meta de reconstrução
+antes de olhar as parcelas.</li>
+<li>Apresente dois gráficos e descreva o que distingue as datas.
+Verifique a qualidade de representação de cada medida.</li>
+<li>Compare dois e três eixos. Recalcule após imputação por mediana e
+discuta a direção da mudança.</li>
+<li>Termine com uma limitação temporal e uma pergunta que exigiria
+outros dados.</li>
+</ol>
+<p><a href="analise_airquality.html">Abrir o relatório de airquality</a>
+· <a href="22_airquality.html">Rever a aula guiada</a></p>
+</div>
+<div id="seu-csv-da-importação-ao-relatório" class="section level2">
+<h2>Seu CSV · Da importação ao relatório</h2>
+<p>Abra o projeto no RStudio. Adapte esta chamada na raiz. O exemplo usa
+os nomes das medidas na ordem do arquivo e produz
+<code>resultados/estudo_flores.html</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;ferramentas/relatorio.R&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">gerar_relatorio</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="at">arquivo =</span> <span class="st">&quot;dados/iris_exemplo.csv&quot;</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="at">variaveis =</span> <span class="fu">c</span>(<span class="st">&quot;Sepal.Length&quot;</span>, <span class="st">&quot;Sepal.Width&quot;</span>, <span class="st">&quot;Petal.Length&quot;</span>, <span class="st">&quot;Petal.Width&quot;</span>),</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">&quot;id&quot;</span>, <span class="at">auxiliares =</span> <span class="st">&quot;Species&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">sep =</span> <span class="st">&quot;,&quot;</span>, <span class="at">dec =</span> <span class="st">&quot;.&quot;</span>, <span class="at">ausentes =</span> <span class="st">&quot;completos&quot;</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="at">centrar =</span> <span class="cn">TRUE</span>, <span class="at">padronizar =</span> <span class="cn">TRUE</span>, <span class="at">k =</span> <span class="dv">2</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="at">nome =</span> <span class="st">&quot;estudo_flores&quot;</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="at">pergunta =</span> <span class="st">&quot;Como combinar medidas de sépalas e pétalas?&quot;</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="at">unidades =</span> <span class="fu">rep</span>(<span class="st">&quot;cm&quot;</span>, <span class="dv">4</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>)</span></code></pre></div>
+<ul>
+<li>Use <code>id = ""</code> para numerar as linhas automaticamente e
+<code>auxiliares = character()</code> para ignorar colunas de
+contexto.</li>
+<li>Informe <code>sep = ";"</code> e <code>dec = ","</code> para
+arquivos que seguem essa convenção. Salve o arquivo em UTF-8 e marque
+ausências com campo vazio ou NA.</li>
+<li>Use <code>ausentes = "erro"</code> para interromper a análise se
+houver lacunas, <code>"completos"</code> para exclusão por linha ou
+<code>"mediana"</code> como cenário de comparação.</li>
+<li>Mantenha <code>centrar = TRUE</code> para estudar variância. O modo
+sem centralização exige <code>padronizar = FALSE</code> e interpreta
+energia em relação ao zero.</li>
+<li>Passe uma unidade por variável. Escolha k entre 1 e o menor valor
+entre o total de linhas utilizadas e o número de medidas.</li>
+<li>Troque <code>nome</code> para preservar análises anteriores. Com o
+mesmo nome, os arquivos gerados são atualizados. Guarde as fontes e
+confira os IDs antes de distribuir tabelas.</li>
+</ul>
+<p><a href="modelo_pca.html">Ver o modelo preenchido</a> · <a
+href="24_projeto_independente.html">Voltar à aula 24</a></p>
+</div>
+<div id="critérios-de-autoavaliação" class="section level2">
+<h2>Critérios de autoavaliação</h2>
+<p>Atribua até dois pontos a cada uma das cinco dimensões. Dê zero se
+ausente, um se apenas descrita e dois se sustentada por evidências
+reproduzíveis.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensão</th>
+<th>Evidência esperada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pergunta e dados</td>
+<td>População, unidades, período e observações incluídas</td>
+</tr>
+<tr class="even">
+<td>Preparo</td>
+<td>Diagnóstico, ausências e justificativa da escala</td>
+</tr>
+<tr class="odd">
+<td>Cálculo</td>
+<td>Espectro, retenção e verificação da reconstrução</td>
+</tr>
+<tr class="even">
+<td>Interpretação</td>
+<td>Gráficos, orientação das direções e limitação das inferências</td>
+</tr>
+<tr class="odd">
+<td>Reprodutibilidade</td>
+<td>Script limpo, parâmetros, versão do R e alternativa de
+sensibilidade</td>
+</tr>
+</tbody>
+</table>
+<p>Se alguma dimensão ficou com zero, refaça essa etapa e anote como a
+conclusão mudou.</p>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

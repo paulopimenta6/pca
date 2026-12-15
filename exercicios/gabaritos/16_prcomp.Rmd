@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** A raiz de 4,5 é aproximadamente 2,121.
+
+```{r resposta1}
+oficial$sdev[1]
+```
+
+**2.** A linha largura de rotation tem um coeficiente por componente.
+
+```{r resposta2}
+oficial$rotation["largura", ]
+```
+
+**3.** `retx = FALSE` evita armazenar a matriz x. A transformação permanece disponível.
+
+```{r resposta3}
+names(prcomp(folhas, retx = FALSE))
+```
+
+**4.** Os valores são 1,8 e 0,2. A divisão comum por 2,5 mantém os eixos e a fração de 90%.
+
+```{r resposta4}
+cbind(pca_manual(folhas, TRUE)$autovalores, pca_svd(folhas, TRUE)$autovalores, prcomp(folhas, scale. = TRUE)$sdev^2)
+```
+
+**5.** Multiplique os dados preparados pela rotação e compare com x.
+
+```{r resposta5}
+all.equal(centralizar_dados(folhas) %*% oficial$rotation, oficial$x)
+```
+
+</details>
+

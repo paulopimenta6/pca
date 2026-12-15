@@ -1,0 +1,38 @@
+## D · Derivadas e restrições
+
+A derivada mede a taxa local de mudança. Para $f(x)=x^2$, forme o quociente $((x+h)^2-x^2)/h=2x+h$. Quando h tende a zero, sobra $2x$. Com várias coordenadas, derive uma por vez mantendo as demais fixas. O vetor desses resultados é o gradiente.
+
+Para $S=\begin{bmatrix}a&b\\b&d\end{bmatrix}$, use $v=(u,w)^\top$. A forma quadrática é $au^2+2buw+dw^2$. A derivada em u é $2au+2bw$ e a derivada em w é $2bu+2dw$. Empilhando, obtemos $2Sv$. O mesmo argumento se estende a qualquer matriz simétrica.
+
+A restrição $g(v)=v^\top v-1=0$ mantém o vetor na esfera. No extremo, a derivada na direção tangente deve ser zero. O gradiente da função é paralelo ao gradiente da restrição, que é $2v$ e nunca se anula sobre a esfera. Assim, $2Sv=2\lambda v$. É a equação de Lagrange para este caso. Para decidir qual extremo maximiza, compare os autovalores.
+
+## E · Por que existe uma base ortonormal?
+
+Para S real simétrica, a função contínua $v^\top Sv$ alcança máximo na esfera unitária compacta. Pela conta anterior, o maximizador é um autovetor unitário $v_1$. Se $u^\top v_1=0$, a simetria dá $v_1^\top S u=(Sv_1)^\top u=\lambda_1v_1^\top u=0$. Portanto S mantém o complemento ortogonal dentro dele mesmo.
+
+Repita a construção nesse complemento, cuja dimensão é uma unidade menor. Ao terminar, as colunas de V formam uma base ortonormal. De $SV=V\Lambda$ e $VV^\top=I$ obtemos $S=V\Lambda V^\top$. Como $v^\top Sv=\|Zv\|^2/(n-1)\geq0$, todos os autovalores da covariância são não negativos.
+
+## F · Da SVD aos escores
+
+Para cada autovalor positivo de $Z^\top Z$, chame sua raiz de $d_j$ e defina $u_j=Zv_j/d_j$. O produto $u_i^\top u_j$ vale $v_i^\top Z^\top Z v_j/(d_id_j)$. Substituindo a equação de autovetores, encontramos um na diagonal e zero fora dela. Os vetores assim obtidos são ortonormais.
+
+Direções de valor singular zero são anuladas por Z. Usando todas as direções positivas obtemos $Z=UDV^\top$. Logo $T=ZV=UD$ e $\operatorname{cov}(T)=D^2/(n-1)$ quando as colunas estão centradas.
+
+## G · Prova do erro mínimo para k eixos
+
+Considere qualquer matriz W com k colunas ortonormais. $P=WW^\top$ é simétrica e $P^2=P$. O resíduo $Z(I-P)$ é ortogonal à projeção $ZP$ porque $P(I-P)=0$. Pelo teorema de Pitágoras, minimizar a energia residual equivale a maximizar $\|ZW\|_F^2$.
+
+Escreva cada coluna de W na base de autovetores. Seja $b_j=\sum_{h=1}^k(v_j^\top w_h)^2$. Essa quantidade é o comprimento quadrático da projeção de um vetor unitário. Logo $0\leq b_j\leq1$ e $\sum_j b_j=k$. A energia capturada dividida por $n-1$ é $\sum_j\lambda_j b_j$. Se um eixo de autovalor maior ainda admite peso e um menor tem peso positivo, transferir peso ao maior não reduz a soma. O máximo é atingido atribuindo peso um aos k maiores.
+
+$$\|Z-\widehat Z_k\|_F^2=(n-1)\sum_{j>k}\lambda_j.$$
+
+A média dos erros quadráticos por célula divide esse resultado por $np$. Para a PCA padronizada essa igualdade se refere a Z. Nas unidades originais, cada coluna residual ganha seu próprio fator de escala.
+
+## H · Precisão e sinais
+
+Números binários de ponto flutuante não representam exatamente toda fração decimal. Antes de concluir que um resíduo contradiz a teoria, compare sua ordem de grandeza com a escala dos dados. Para eixos simples, alinhe o sinal pelo produto interno. Para raízes empatadas, compare os projetores do bloco inteiro. Um corte no meio de um empate pode admitir mais de um subespaço ótimo.
+
+```{r precisao}
+0.1 + 0.2 == 0.3
+isTRUE(all.equal(0.1 + 0.2, 0.3, tolerance = 1e-8))
+```

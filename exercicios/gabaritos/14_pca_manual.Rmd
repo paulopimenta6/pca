@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Os desvios (1,2) dão soma 3 e diferença 1. Divida cada uma pela raiz de dois.
+
+```{r resposta1}
+escores["D", ]
+```
+
+**2.** Os primeiros escores coincidem. As duas reconstruções ficam em (5,5 e 2,5).
+
+```{r resposta2}
+recuperado[c("B", "C"), ]
+```
+
+**3.** O novo escore e a nova direção têm sinais opostos aos antigos. Os sinais se cancelam no produto.
+
+```{r resposta3}
+all.equal((-t1) %*% t(-v1), aproximacao)
+```
+
+**4.** O erro sobe para 18, igual a quatro vezes 4,5.
+
+```{r resposta4}
+sum((z - outer(escores[, 2], v[, 2]))^2)
+```
+
+**5.** A soma residual 2 dividida pela energia total 20 dá 10%.
+
+```{r resposta5}
+sum(residuos^2) / sum(z^2)
+```
+
+</details>
+

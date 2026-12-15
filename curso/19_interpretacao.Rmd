@@ -1,0 +1,61 @@
+---
+title: "Quem define o eixo e quem ele representa?"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "19_interpretacao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 5 · Interpretação &nbsp; / &nbsp; Aula 19 de 24</p>
+
+**Ao final desta aula** você distinguirá peso, escore, correlação, contribuição e qualidade de representação.
+
+**Ponto de partida** Use CP1 e CP2 das flores padronizadas. Os índices i, j e h designam flor, medida e eixo.
+
+Abra [o script desta aula](scripts/19_interpretacao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Do peso à coordenada
+
+```{r coeficientes}
+```
+
+Multiplicamos cada medida padronizada da primeira flor pelo coeficiente correspondente. A soma é seu escore. O vetor de coeficientes ou *loadings* no sentido de `rotation` é comum a todas as flores. A coordenada calculada pertence à flor.
+
+## Quão ligada está a medida ao eixo?
+
+Para uma coluna padronizada $Z_j$ e um escore $t_h$, a covariância é a entrada j de $Sv_h=\lambda_h v_h$. Divida pelo desvio de cada termo para obter $r_{jh}=\sqrt{\lambda_h}v_{jh}$. Para medidas apenas centradas, divida também pelo desvio-padrão da coluna original.
+
+```{r associacao}
+```
+
+O quadrado $r_{jh}^2$ mede a fração da variância daquela medida explicada pela regressão linear simples no eixo. A soma para eixos não correlacionados mede quanto a projeção representa a variável. A largura da sépala tem cerca de 21% em CP1, mas aproximadamente 99% no plano.
+
+## Inverta a pergunta
+
+Na PCA padronizada, a contribuição da variável para o eixo é $100r_{jh}^2/\lambda_h=100v_{jh}^2$. Para uma observação, divida seu escore quadrático pela soma dos escores quadráticos **da coluna**. Para a qualidade da observação, divida pela distância quadrática dessa observação à origem **da linha**.
+
+```{r contribuicoes}
+```
+
+Uma flor próxima da origem pode estar bem representada, mas contribuir pouco. Se a distância à origem for exatamente zero, o cosseno quadrado é indefinido. A função retorna NA nesse caso. Eixos de variância numericamente nula ficam fora dessas razões.
+
+**Erro frequente.** A inversão do sinal de CP1 muda todas as coordenadas e todos os coeficientes do eixo. Relações de mesmo sinal e de sinais opostos são preservadas.
+
+**Em resumo.** Contribuição distribui um eixo entre participantes. Qualidade distribui a representação de um participante entre os eixos.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "19_interpretacao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 5](referencias.html#m5) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="18_retencao.html">← Quantas componentes guardar?</a><a href="20_graficos.html">Leia mapas de indivíduos e variáveis →</a></nav>

@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Junho teve 21 dias incompletos. A perda afeta a representatividade desse mês.
+
+```{r resposta1}
+table(airquality$Month[!ok])
+```
+
+**2.** Dos sete sem radiação, dois também não tinham ozônio. Sobram cinco.
+
+```{r resposta2}
+sum(is.na(ambiente$Solar.R) & !is.na(ambiente$Ozone))
+```
+
+**3.** Localize a posição máxima e recupere o nome da linha. Consulte o registro antes de tomar decisões sobre extremos.
+
+```{r resposta3}
+ar[which.max(ar$Ozone), ]
+```
+
+**4.** Compare correlações ao quadrado. CP2 responde pela maior parcela dessa medida.
+
+```{r resposta4}
+indicadores(modelo)$cos2_var["Solar.R", ]
+```
+
+**5.** A parcela individual de CP3 é aproximadamente 11,89 pontos percentuais.
+
+```{r resposta5}
+modelo$variancia$percentual[3]
+```
+
+</details>
+

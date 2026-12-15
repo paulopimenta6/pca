@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Que nomes a versão completa devolve?
+
+2. Aplique a função curta às flores.
+
+3. Compare o primeiro eixo pelos projetores.
+
+4. Como reconhecer uma medida constante antes da padronização?
+
+5. Compare as variâncias dos escores com o espectro.
+

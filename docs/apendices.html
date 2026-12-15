@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Apêndices matemáticos</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Apêndices matemáticos</h1>
+
+
+
+<p>Use estes textos conforme a necessidade. Acompanhe os símbolos com a
+tabela de cinco folhas da <a href="14_pca_manual.html">aula 14</a>.</p>
+<div id="a-notação-e-somatórios" class="section level2">
+<h2>A · Notação e somatórios</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow></msup></mrow><annotation encoding="application/x-tex">X\in\mathbb R^{n\times p}</annotation></semantics></math>
+significa uma tabela de números reais com n indivíduos e p medidas. O
+número
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">x_{ij}</annotation></semantics></math>
+está na linha i e na coluna j. Uma letra minúscula em negrito pode
+indicar um vetor. O símbolo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊤</mi><annotation encoding="application/x-tex">\top</annotation></semantics></math>
+troca linhas por colunas.</p>
+<p>Em
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_{i=1}^n x_{ij}</annotation></semantics></math>,
+fixe a coluna j. Substitua i por 1, depois 2 e assim até n, somando os
+valores. Para a largura, a expansão é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">1+3+2+5+4=15</annotation></semantics></math>.
+Dividindo por 5 vem a média 3. Distribuindo a subtração na soma,
+temos</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><mi>n</mi><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i(x_{ij}-\bar x_j)=\sum_i x_{ij}-n\bar x_j=0.</annotation></semantics></math></p>
+<p>Ao elevar uma diferença ao quadrado, multiplique todos os termos.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a-b)^2=a^2-2ab+b^2</annotation></semantics></math>.
+Para os desvios, isso produz
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mi>n</mi><msup><mover><mi>x</mi><mo accent="true">‾</mo></mover><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_i(x_i-\bar x)^2=\sum_i x_i^2-n\bar x^2</annotation></semantics></math>.
+Com números muito grandes e dispersão pequena, a subtração final pode
+perder precisão. Prefira trabalhar com os desvios.</p>
+</div>
+<div id="b-ângulos-e-trigonometria" class="section level2">
+<h2>B · Ângulos e trigonometria</h2>
+<p>Uma volta equivale a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>360</mn><mo>∘</mo></msup><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">360^\circ=2\pi</annotation></semantics></math>
+radianos. Divida graus por 180 e multiplique por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+No círculo de raio um, a coordenada horizontal é o cosseno e a vertical
+é o seno. Pelo teorema de Pitágoras,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>+</mo><msup><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos^2\theta+\sin^2\theta=1</annotation></semantics></math>.</p>
+<p>Para dois vetores não nulos,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>⊤</mi></msup><mi>b</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>a</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><mo stretchy="false" form="postfix">∥</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">a^\top b=\|a\|\|b\|\cos\theta</annotation></semantics></math>.
+Em 90°, o cosseno vale zero. A projeção de x na reta de direção v é o
+múltiplo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">cv</annotation></semantics></math>
+que deixa o resíduo perpendicular. Resolva
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>c</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^\top(x-cv)=0</annotation></semantics></math>
+para obter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>x</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c=v^\top x/(v^\top v)</annotation></semantics></math>.
+Se v já tem norma um, o denominador desaparece.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>p <span class="ot">&lt;-</span> u <span class="sc">*</span> <span class="fu">sum</span>(x <span class="sc">*</span> u) <span class="sc">/</span> <span class="fu">sum</span>(u<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">c</span>(<span class="at">projecao =</span> p, <span class="at">produto_residual =</span> <span class="fu">sum</span>((x <span class="sc">-</span> p) <span class="sc">*</span> u))</span></code></pre></div>
+<pre><code>##        projecao1        projecao2 produto_residual 
+##     1.320000e+00     1.760000e+00    -2.220446e-16</code></pre>
+</div>
+<div id="c-matrizes-e-determinantes" class="section level2">
+<h2>C · Matrizes e determinantes</h2>
+<p>A entrada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math>
+de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math>
+é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>l</mi></msub><msub><mi>A</mi><mrow><mi>i</mi><mi>l</mi></mrow></msub><msub><mi>B</mi><mrow><mi>l</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_l A_{il}B_{lj}</annotation></semantics></math>.
+A última dimensão de A precisa coincidir com a primeira de B. A ordem
+das multiplicações importa. Também vale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo>=</mo><msup><mi>B</mi><mi>⊤</mi></msup><msup><mi>A</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">(AB)^\top=B^\top A^\top</annotation></semantics></math>.</p>
+<p>O determinante de uma matriz com linhas (a,b) e (c,d) é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">ad-bc</annotation></semantics></math>.
+Em duas dimensões, seu módulo mede a área do paralelogramo gerado pelas
+colunas. Se ele for zero, essas colunas não cobrem o plano. Existe pelo
+menos uma combinação de coeficientes não todos nulos que produz o vetor
+zero. É por isso que a equação de autovalores contém um determinante
+nulo.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">2.5</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">2.5</span>), <span class="dv">2</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">det</span>(s)</span></code></pre></div>
+<pre><code>## [1] 2.25</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">det</span>(s <span class="sc">-</span> <span class="fl">4.5</span> <span class="sc">*</span> <span class="fu">diag</span>(<span class="dv">2</span>))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+</div>
+<div id="d-derivadas-e-restrições" class="section level2">
+<h2>D · Derivadas e restrições</h2>
+<p>A derivada mede a taxa local de mudança. Para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x)=x^2</annotation></semantics></math>,
+forme o quociente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>h</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">((x+h)^2-x^2)/h=2x+h</annotation></semantics></math>.
+Quando h tende a zero, sobra
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.
+Com várias coordenadas, derive uma por vez mantendo as demais fixas. O
+vetor desses resultados é o gradiente.</p>
+<p>Para
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">S=\begin{bmatrix}a&amp;b\\b&amp;d\end{bmatrix}</annotation></semantics></math>,
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>w</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">v=(u,w)^\top</annotation></semantics></math>.
+A forma quadrática é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>b</mi><mi>u</mi><mi>w</mi><mo>+</mo><mi>d</mi><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">au^2+2buw+dw^2</annotation></semantics></math>.
+A derivada em u é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>u</mi><mo>+</mo><mn>2</mn><mi>b</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2au+2bw</annotation></semantics></math>
+e a derivada em w é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>b</mi><mi>u</mi><mo>+</mo><mn>2</mn><mi>d</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2bu+2dw</annotation></semantics></math>.
+Empilhando, obtemos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">2Sv</annotation></semantics></math>.
+O mesmo argumento se estende a qualquer matriz simétrica.</p>
+<p>A restrição
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>v</mi><mi>⊤</mi></msup><mi>v</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(v)=v^\top v-1=0</annotation></semantics></math>
+mantém o vetor na esfera. No extremo, a derivada na direção tangente
+deve ser zero. O gradiente da função é paralelo ao gradiente da
+restrição, que é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>v</mi></mrow><annotation encoding="application/x-tex">2v</annotation></semantics></math>
+e nunca se anula sobre a esfera. Assim,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi><mi>v</mi><mo>=</mo><mn>2</mn><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">2Sv=2\lambda v</annotation></semantics></math>.
+É a equação de Lagrange para este caso. Para decidir qual extremo
+maximiza, compare os autovalores.</p>
+</div>
+<div id="e-por-que-existe-uma-base-ortonormal" class="section level2">
+<h2>E · Por que existe uma base ortonormal?</h2>
+<p>Para S real simétrica, a função contínua
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mi>S</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">v^\top Sv</annotation></semantics></math>
+alcança máximo na esfera unitária compacta. Pela conta anterior, o
+maximizador é um autovetor unitário
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>1</mn></msub><annotation encoding="application/x-tex">v_1</annotation></semantics></math>.
+Se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>⊤</mi></msup><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u^\top v_1=0</annotation></semantics></math>,
+a simetria dá
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mn>1</mn><mi>⊤</mi></msubsup><mi>S</mi><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>S</mi><msub><mi>v</mi><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>u</mi><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msubsup><mi>v</mi><mn>1</mn><mi>⊤</mi></msubsup><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_1^\top S u=(Sv_1)^\top u=\lambda_1v_1^\top u=0</annotation></semantics></math>.
+Portanto S mantém o complemento ortogonal dentro dele mesmo.</p>
+<p>Repita a construção nesse complemento, cuja dimensão é uma unidade
+menor. Ao terminar, as colunas de V formam uma base ortonormal. De
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>V</mi><mo>=</mo><mi>V</mi><mi mathvariant="normal">Λ</mi></mrow><annotation encoding="application/x-tex">SV=V\Lambda</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><msup><mi>V</mi><mi>⊤</mi></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">VV^\top=I</annotation></semantics></math>
+obtemos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>V</mi><mi mathvariant="normal">Λ</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">S=V\Lambda V^\top</annotation></semantics></math>.
+Como
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mi>S</mi><mi>v</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>Z</mi><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^\top Sv=\|Zv\|^2/(n-1)\geq0</annotation></semantics></math>,
+todos os autovalores da covariância são não negativos.</p>
+</div>
+<div id="f-da-svd-aos-escores" class="section level2">
+<h2>F · Da SVD aos escores</h2>
+<p>Para cada autovalor positivo de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z^\top Z</annotation></semantics></math>,
+chame sua raiz de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>j</mi></msub><annotation encoding="application/x-tex">d_j</annotation></semantics></math>
+e defina
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><mi>Z</mi><msub><mi>v</mi><mi>j</mi></msub><mi>/</mi><msub><mi>d</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">u_j=Zv_j/d_j</annotation></semantics></math>.
+O produto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>u</mi><mi>i</mi><mi>⊤</mi></msubsup><msub><mi>u</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">u_i^\top u_j</annotation></semantics></math>
+vale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mi>i</mi><mi>⊤</mi></msubsup><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Z</mi><msub><mi>v</mi><mi>j</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v_i^\top Z^\top Z v_j/(d_id_j)</annotation></semantics></math>.
+Substituindo a equação de autovetores, encontramos um na diagonal e zero
+fora dela. Os vetores assim obtidos são ortonormais.</p>
+<p>Direções de valor singular zero são anuladas por Z. Usando todas as
+direções positivas obtemos
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>U</mi><mi>D</mi><msup><mi>V</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">Z=UDV^\top</annotation></semantics></math>.
+Logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>Z</mi><mi>V</mi><mo>=</mo><mi>U</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">T=ZV=UD</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{cov}(T)=D^2/(n-1)</annotation></semantics></math>
+quando as colunas estão centradas.</p>
+</div>
+<div id="g-prova-do-erro-mínimo-para-k-eixos" class="section level2">
+<h2>G · Prova do erro mínimo para k eixos</h2>
+<p>Considere qualquer matriz W com k colunas ortonormais.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>W</mi><msup><mi>W</mi><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">P=WW^\top</annotation></semantics></math>
+é simétrica e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P^2=P</annotation></semantics></math>.
+O resíduo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(I-P)</annotation></semantics></math>
+é ortogonal à projeção
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">ZP</annotation></semantics></math>
+porque
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(I-P)=0</annotation></semantics></math>.
+Pelo teorema de Pitágoras, minimizar a energia residual equivale a
+maximizar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Z</mi><mi>W</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\|ZW\|_F^2</annotation></semantics></math>.</p>
+<p>Escreva cada coluna de W na base de autovetores. Seja
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msubsup><mi>v</mi><mi>j</mi><mi>⊤</mi></msubsup><msub><mi>w</mi><mi>h</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b_j=\sum_{h=1}^k(v_j^\top w_h)^2</annotation></semantics></math>.
+Essa quantidade é o comprimento quadrático da projeção de um vetor
+unitário. Logo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq b_j\leq1</annotation></semantics></math>
+e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>b</mi><mi>j</mi></msub><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">\sum_j b_j=k</annotation></semantics></math>.
+A energia capturada dividida por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+é
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum_j\lambda_j b_j</annotation></semantics></math>.
+Se um eixo de autovalor maior ainda admite peso e um menor tem peso
+positivo, transferir peso ao maior não reduz a soma. O máximo é atingido
+atribuindo peso um aos k maiores.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Z</mi><mo>−</mo><msub><mover><mi>Z</mi><mo accent="true">̂</mo></mover><mi>k</mi></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>F</mi><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&gt;</mo><mi>k</mi></mrow></munder><msub><mi>λ</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\|Z-\widehat Z_k\|_F^2=(n-1)\sum_{j&gt;k}\lambda_j.</annotation></semantics></math></p>
+<p>A média dos erros quadráticos por célula divide esse resultado por
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">np</annotation></semantics></math>.
+Para a PCA padronizada essa igualdade se refere a Z. Nas unidades
+originais, cada coluna residual ganha seu próprio fator de escala.</p>
+</div>
+<div id="h-precisão-e-sinais" class="section level2">
+<h2>H · Precisão e sinais</h2>
+<p>Números binários de ponto flutuante não representam exatamente toda
+fração decimal. Antes de concluir que um resíduo contradiz a teoria,
+compare sua ordem de grandeza com a escala dos dados. Para eixos
+simples, alinhe o sinal pelo produto interno. Para raízes empatadas,
+compare os projetores do bloco inteiro. Um corte no meio de um empate
+pode admitir mais de um subespaço ótimo.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">==</span> <span class="fl">0.3</span></span></code></pre></div>
+<pre><code>## [1] FALSE</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="at">tolerance =</span> <span class="fl">1e-8</span>))</span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+</div>
+<div id="duvidas" class="section level2">
+<h2>Perguntas frequentes</h2>
+<p><strong>Por que centrar?</strong> A origem passa ao centroide e a
+soma de quadrados passa a medir dispersão ao redor da média. Sem isso,
+uma média distante de zero pode comandar a primeira direção.</p>
+<p><strong>Sempre devo padronizar?</strong> Depende da unidade, da
+precisão e da importância da dispersão absoluta. Compare as alternativas
+da aula 8.</p>
+<p><strong>É preciso normalidade?</strong> Para a decomposição
+descritiva, não. Para testes e intervalos, verifique os pressupostos de
+cada procedimento.</p>
+<p><strong>Quantas componentes mantenho?</strong> Declare a finalidade,
+mostre a curva e quantifique a perda. Uma dimensão para síntese e duas
+para visualização podem ser decisões compatíveis.</p>
+<p><strong>Por que os sinais inverteram?</strong> Uma reta admite duas
+orientações. Ao multiplicar simultaneamente direção e coordenada por −1,
+a reconstrução permanece igual.</p>
+<p><strong>Uma carga negativa é ruim?</strong> Ela indica sentido
+relativo. Dois pesos com sinais opostos representam um contraste naquele
+eixo.</p>
+<p><strong>Maior contribuição significa mais importância?</strong>
+Apenas na composição daquele eixo e naquela métrica. Não é uma medida de
+relevância causal ou preditiva.</p>
+<p><strong>Posso incluir uma categoria?</strong> Um código inteiro
+arbitrário cria distâncias artificiais. Use categorias como rótulos
+externos. Para outras perguntas, estude análise de correspondência
+múltipla ou métodos para dados mistos.</p>
+<p><strong>Como tratar ausências?</strong> Descreva o padrão e
+investigue causas. Compare exclusão e uma estratégia de imputação
+defensável. Em validação, aprenda os parâmetros no treino.</p>
+<p><strong>Poucas linhas são suficientes?</strong> A conta é possível
+com ao menos duas linhas e variação. A estabilidade e a capacidade de
+generalizar podem ser baixas. Examine a sensibilidade.</p>
+<p><strong>E quando p supera n?</strong> Depois da centralização, no
+máximo n − 1 componentes têm variância positiva. Prefira SVD
+econômica.</p>
+<p><strong>PCA e regressão resolvem o mesmo problema?</strong> A PCA
+minimiza erros ortogonais no espaço escolhido. A regressão usual de y em
+x minimiza erros na direção de y.</p>
+<p><strong>PCA descobre grupos?</strong> Ela não atribui classes. A
+aparente separação pode depender do par de eixos, da escala e da
+amostra.</p>
+<p><strong>Quando desconfiar da imagem?</strong> Verifique extremos
+influentes, curvas, baixa qualidade de representação, eixos quase
+empatados e amostragem enviesada. Compare diferentes vistas.</p>
+<p><a href="index.html#trilha">Voltar ao curso</a></p>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

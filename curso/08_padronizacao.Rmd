@@ -1,0 +1,67 @@
+---
+title: "Quando a unidade muda a resposta"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "08_padronizacao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 2 · Fundamentos estatísticos &nbsp; / &nbsp; Aula 08 de 24</p>
+
+**Ao final desta aula** você justificará o uso da covariância ou da correlação com base na pergunta científica.
+
+**Ponto de partida** Você já sabe centrar uma coluna e calcular o desvio-padrão amostral.
+
+Abra [o script desta aula](scripts/08_padronizacao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Quanto vale uma unidade?
+
+Trocar centímetros por milímetros multiplica os números por dez e a variância por cem. Imagine que um instrumento mudou de escala durante o estudo. Os exemplares continuam os mesmos, mas uma PCA sobre a covariância pode escolher outra direção.
+
+```{r unidades}
+```
+
+## Crie uma régua comum
+
+$$z_{ij}=\frac{x_{ij}-\bar x_j}{s_j}$$
+
+A primeira folha tem comprimento centrado −2 cm. Dividir por $\sqrt{2{,}5}$ produz aproximadamente −1,265, uma distância em desvios-padrão abaixo da média. A conversão de unidades cancela-se entre numerador e denominador.
+
+```{r padronizar}
+```
+
+Cada medida padronizada tem variância um. A soma das variâncias passa a ser o número de medidas. A covariância dos valores padronizados coincide com a correlação dos originais.
+
+Alterne entre unidades. A reta laranja marca a direção de maior variância. Em milímetros, o comprimento domina o gráfico. Ao padronizar, a inclinação original reaparece porque as duas variâncias iniciais eram iguais.
+
+```{r escala, echo=FALSE, fig.height=5.7}
+```
+
+## Como escolher?
+
+Use a covariância se a magnitude absoluta, em unidades comparáveis, faz parte da pergunta. Use a correlação para dar a cada coluna a mesma variância inicial. Isso pode amplificar medições quase constantes dominadas por ruído. Primeiro investigue a precisão do instrumento.
+
+**Erro frequente.** Dividir por desvio-padrão zero é indefinido. Identifique a coluna, investigue a origem e documente uma eventual exclusão.
+
+**Em resumo.** Defina a escala antes de interpretar os resultados.
+
+## Desafio do módulo
+
+Refaça a troca de unidades para a largura. Registre as duas matrizes e explique, em três frases, qual usaria para comparar formas independentemente da unidade.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "08_padronizacao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 2](referencias.html#m2) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="07_covariancia.html">← Como duas medidas variam juntas</a><a href="09_matrizes.html">Vetores, matrizes e pesos →</a></nav>

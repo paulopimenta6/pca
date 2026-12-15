@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual a norma de (−2, −2)?
+
+2. Normalize (1, 1).
+
+3. Calcule o produto interno de B e u.
+
+4. Qual o tamanho de $ZZ^\top$?
+
+5. Por que o vetor zero não pode ser normalizado?
+

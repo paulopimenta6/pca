@@ -1,0 +1,59 @@
+---
+title: "Gire a reta e observe as sombras"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "10_projecoes.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 3 · Álgebra e geometria &nbsp; / &nbsp; Aula 10 de 24</p>
+
+**Ao final desta aula** você projetará um ponto em uma reta e calculará a distância que ficou de fora.
+
+**Ponto de partida** Use vetores unitários e produtos internos. Recorra aos apêndices para revisar ângulos.
+
+Abra [o script desta aula](scripts/10_projecoes.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Qual é a sombra de uma folha?
+
+Imagine uma fonte de luz que envia raios perpendiculares a uma régua. A sombra do ponto é o ponto mais próximo sobre a régua. Para uma direção unitária $v$ e um ponto centrado $x$, a posição assinada sobre a régua é o escore $t=x^\top v$. A sombra no plano é $\hat x=tv$.
+
+```{r sombra}
+```
+
+Para B, o escore é $-1/\sqrt{2}$. Multiplicar novamente pela direção dá (−0,5 e −0,5). O resíduo tem coordenadas −0,5 e 0,5. Seu produto interno com a direção é zero. A perpendicularidade é uma propriedade verificável.
+
+## Onde a variância é maior?
+
+Escreva $v=(\cos\theta,\sin\theta)$. As funções trigonométricas de R recebem radianos. Multiplique graus por $\pi/180$. Como $\cos^2\theta+\sin^2\theta=1$, toda direção candidata tem a mesma norma.
+
+```{r girar}
+```
+
+`sapply` repete a conta em cada ângulo. `which.max` localiza a posição de maior variância. Aos 45° obtemos 4,5. Aos 135° restam 0,5. Uma busca em graus inteiros só encontra o máximo exato quando ele está na grade.
+
+Arraste o controle de 15° em 15°. O erro exibido é a soma das distâncias ortogonais **ao quadrado**. Os pontos laranja representam as sombras. Observe o que ocorre quando a variância aumenta.
+
+```{r angulo, echo=FALSE, fig.height=5.7}
+```
+
+**Erro frequente.** O escore é um número. A reconstrução no plano é um par de coordenadas.
+
+**Em resumo.** Capturar mais dispersão ao longo da régua diminui a dispersão perpendicular perdida.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "10_projecoes.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 3](referencias.html#m3) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="09_matrizes.html">← Vetores, matrizes e pesos</a><a href="11_autovalores.html">Direções que permanecem na mesma reta →</a></nav>

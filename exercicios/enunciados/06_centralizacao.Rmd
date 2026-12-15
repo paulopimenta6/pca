@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quais são as coordenadas de B após centrar?
+
+2. Como recuperar a tabela inicial?
+
+3. Qual é a distância de A a B antes e depois?
+
+4. A variância muda após centrar?
+
+5. Crie um caso em que arredondar seja prejudicial.
+

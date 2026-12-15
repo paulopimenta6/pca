@@ -1,0 +1,60 @@
+---
+title: "Direções que permanecem na mesma reta"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "11_autovalores.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 3 · Álgebra e geometria &nbsp; / &nbsp; Aula 11 de 24</p>
+
+**Ao final desta aula** você encontrará autovalores e autovetores sem depender de uma caixa-preta.
+
+**Ponto de partida** Revise a multiplicação matricial e a normalização de vetores.
+
+Abra [o script desta aula](scripts/11_autovalores.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Um teste com duas setas
+
+Multiplique uma seta $v$ pela matriz de covariância $S$. Em geral, mudam seu comprimento e sua direção. Uma seta não nula que permanece na mesma reta é um autovetor. O fator de multiplicação é seu autovalor.
+
+$$Sv=\lambda v$$
+
+```{r testar_setas}
+```
+
+O primeiro vetor vira (2,5 e 2). A segunda seta vira (4,5 e 4,5). Logo, (1, 1) é autovetor e seu autovalor é 4,5. A normalização virá depois.
+
+## Descubra os fatores sem adivinhar
+
+Reorganize a igualdade para $(S-\lambda I)v=0$. Uma solução não nula exige que a matriz seja singular. Para uma matriz com linhas (a,b) e (c,d), isso equivale a $ad-bc=0$. Substitua a diagonal de S por $2{,}5-\lambda$.
+
+$$(2{,}5-\lambda)^2-2\cdot2=0$$
+
+Extraindo as duas raízes, $2{,}5-\lambda=\pm2$. Encontramos 0,5 e 4,5. Para 4,5 a primeira linha fornece $-2v_1+2v_2=0$, então os elementos são iguais. Para 0,5 a soma é zero e os elementos têm sinais opostos.
+
+```{r decompor}
+```
+
+Cada coluna de V tem norma um. Seu produto interno mútuo é zero. Como S é simétrica, podemos escolher uma base ortonormal e reconstruir $S=V\Lambda V^\top$. A matriz diagonal $\Lambda$ contém os autovalores na ordem das colunas.
+
+**Erro frequente.** Autovetores podem ser multiplicados por −1. Com autovalores iguais, até a escolha dos eixos dentro do mesmo plano pode mudar.
+
+**Em resumo.** Os fatores medem a variância nas direções correspondentes. A aula 13 demonstrará esse vínculo.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "11_autovalores.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 3](referencias.html#m3) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="10_projecoes.html">← Gire a reta e observe as sombras</a><a href="12_svd.html">Como a SVD reorganiza os dados →</a></nav>

@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** A largura da sépala corresponde a cerca de 85% da direção quadrática de CP2.
+
+```{r resposta1}
+sort(a$contrib_var[, 2], decreasing = TRUE)
+```
+
+**2.** Cem por cento se dividem entre quatro variáveis. A média é 25%.
+
+```{r resposta2}
+colMeans(a$contrib_var)
+```
+
+**3.** Some os quatro produtos da terceira linha pelos pesos do primeiro eixo.
+
+```{r resposta3}
+sum(m$z[3, ] * m$vetores[, 1])
+```
+
+**4.** Busque o maior escore em módulo, pois o denominador é comum.
+
+```{r resposta4}
+which.max(abs(m$escores[, 1]))
+```
+
+**5.** Todas as distâncias não nulas são recuperadas. A soma vale um.
+
+```{r resposta5}
+range(rowSums(a$cos2_obs))
+```
+
+</details>
+

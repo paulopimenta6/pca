@@ -1,0 +1,50 @@
+---
+title: "Análise de componentes principais de um CSV"
+lang: pt-BR
+params:
+  opcoes: !r list(arquivo="dados/iris_exemplo.csv", variaveis=names(iris)[1:4], id="id", auxiliares="Species", sep=",", dec=".", ausentes="completos", centrar=TRUE, padronizar=TRUE, k=2, nome="modelo_pca", pergunta="Como resumir as medidas?", unidades=rep("cm",4))
+output:
+  html_document:
+    theme: null
+    math_method: mathml
+    self_contained: true
+---
+
+```{r inicio, include=FALSE}
+source("R/iniciar.R", local = TRUE)
+source("R/relatorios.R", local = TRUE)
+op <- params$opcoes
+base <- ler_csv(op$arquivo, op$variaveis, op$id, op$auxiliares,
+                op$sep, op$dec, op$ausentes)
+nome <- op$nome
+grupos <- NULL
+centrar <- op$centrar
+padronizar <- op$padronizar
+unidades <- if (is.null(op$unidades)) rep("não informada", ncol(base$x)) else op$unidades
+k <- op$k
+```
+
+## Pergunta e dados
+
+`r htmltools::htmlEscape(op$pergunta)`
+
+Fonte local · `r htmltools::htmlEscape(basename(op$arquivo))`. Tratamento de ausências · `r op$ausentes`. Foram excluídas `r length(base$excluidos)` linhas. Identificadores e variáveis auxiliares ficam fora do ajuste. Antes de compartilhar o relatório, verifique se os rótulos podem ser divulgados.
+
+```{r corpo, child="relatorios/_analise.Rmd"}
+```
+
+## Síntese e revisão
+
+```{r principais, echo=FALSE}
+ordem <- apply(abs(m$vetores[, eixos, drop = FALSE]), 2, which.max)
+tabela(data.frame(eixo = names(ordem), maior_peso_absoluto = colnames(m$z)[ordem],
+                  percentual = m$variancia$percentual[eixos]))
+```
+
+O maior coeficiente em módulo indica a medida que mais pesa numericamente na direção, com a escala adotada. Em caso de empate, aparece a primeira coluna. Para eixos de variância desprezível, a direção individual não tem interpretação estável. A parcela descartada é de `r round(100 - m$variancia$acumulada[k], 3)`%.
+
+Antes de concluir, documente a origem das medidas, o critério para escolher k, o significado dos contrastes entre coeficientes e uma alternativa de preparação. Considere se os erros nas unidades de cada medida são aceitáveis para sua aplicação. Avalie seleção da amostra, extremos e dependência entre linhas. Uma projeção exploratória não estabelece causalidade.
+
+```{r sessao, echo=FALSE}
+sessionInfo()
+```

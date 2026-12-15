@@ -1,0 +1,59 @@
+---
+title: "Vetores, matrizes e pesos"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "09_matrizes.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 3 · Álgebra e geometria &nbsp; / &nbsp; Aula 09 de 24</p>
+
+**Ao final desta aula** você saberá ler uma multiplicação matricial como várias somas ponderadas.
+
+**Ponto de partida** Use as coordenadas centradas. Cada linha representa uma folha.
+
+Abra [o script desta aula](scripts/09_matrizes.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## De uma medida a uma seta
+
+Um escalar é um número, como 4. Um vetor ordena números, como (3, 4). Imagine uma seta que parte da origem e avança três unidades à direita e quatro para cima. Pelo teorema de Pitágoras, seu comprimento, a norma euclidiana, é $\sqrt{3^2+4^2}=5$.
+
+```{r norma}
+```
+
+O vetor unitário (0,6 e 0,8) conserva a direção. A soma dos quadrados agora vale 1. Podemos usar essas duas coordenadas como pesos para cada linha da tabela.
+
+## Uma linha de cada vez
+
+```{r ponderar}
+```
+
+`*` multiplica posição a posição. A soma dos dois produtos é o produto interno. Para A, $(-2)(0{,}6)+(-2)(0{,}8)=-2{,}8$. O operador `%*%` repete a soma em cada linha. Multiplicamos uma matriz $5\times2$ por uma coluna $2\times1$ e obtemos cinco coordenadas.
+
+## A transposta reúne os produtos
+
+```{r produtos_matriciais}
+```
+
+A entrada (1,2) de $Z^\top Z$ soma os produtos das duas colunas. Dividir por quatro reproduz a covariância. `crossprod(z)` abrevia `t(z) %*% z`. A identidade `diag(2)` mantém a tabela original porque seus pesos são (1,0) e (0,1).
+
+**Erro frequente.** Multiplicar `z * u` recicla os dois pesos ao longo das colunas na ordem interna do R. Use `%*%` para somas ponderadas.
+
+**Em resumo.** Uma matriz de pesos pode produzir várias coordenadas simultaneamente.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "09_matrizes.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 3](referencias.html#m3) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="08_padronizacao.html">← Quando a unidade muda a resposta</a><a href="10_projecoes.html">Gire a reta e observe as sombras →</a></nav>

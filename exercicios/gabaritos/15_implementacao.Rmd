@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Examine a lista. Além das direções e escores há a matriz usada, médias, escalas e indicadores de preparo.
+
+```{r resposta1}
+names(m)
+```
+
+**2.** Com padronização a soma dos autovalores vale quatro, um por medida.
+
+```{r resposta2}
+sum(minha_pca(flores, TRUE)$variancias)
+```
+
+**3.** O produto de uma coluna pela sua transposta é independente do sinal. A distância esperada é zero.
+
+```{r resposta3}
+distancia_subespaco(m$vetores[, 1, drop = FALSE], b$vetores[, 1, drop = FALSE])
+```
+
+**4.** Seu desvio-padrão vale zero. A função de validação protege contra essa divisão.
+
+```{r resposta4}
+apply(cbind(folhas, fixa = 1), 2, sd)
+```
+
+**5.** A diagonal da covariância recupera 4,5 e 0,5.
+
+```{r resposta5}
+diag(cov(m$escores))
+```
+
+</details>
+

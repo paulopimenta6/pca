@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual o escore de A a 45°?
+
+2. Qual a distância de B à reta?
+
+3. O que a direção de 0° conserva?
+
+4. O que acontece ao girar 180°?
+
+5. Qual o erro total a 45°?
+

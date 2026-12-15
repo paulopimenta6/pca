@@ -1,0 +1,31 @@
+## Perguntas frequentes {#duvidas}
+
+**Por que centrar?** A origem passa ao centroide e a soma de quadrados passa a medir dispersão ao redor da média. Sem isso, uma média distante de zero pode comandar a primeira direção.
+
+**Sempre devo padronizar?** Depende da unidade, da precisão e da importância da dispersão absoluta. Compare as alternativas da aula 8.
+
+**É preciso normalidade?** Para a decomposição descritiva, não. Para testes e intervalos, verifique os pressupostos de cada procedimento.
+
+**Quantas componentes mantenho?** Declare a finalidade, mostre a curva e quantifique a perda. Uma dimensão para síntese e duas para visualização podem ser decisões compatíveis.
+
+**Por que os sinais inverteram?** Uma reta admite duas orientações. Ao multiplicar simultaneamente direção e coordenada por −1, a reconstrução permanece igual.
+
+**Uma carga negativa é ruim?** Ela indica sentido relativo. Dois pesos com sinais opostos representam um contraste naquele eixo.
+
+**Maior contribuição significa mais importância?** Apenas na composição daquele eixo e naquela métrica. Não é uma medida de relevância causal ou preditiva.
+
+**Posso incluir uma categoria?** Um código inteiro arbitrário cria distâncias artificiais. Use categorias como rótulos externos. Para outras perguntas, estude análise de correspondência múltipla ou métodos para dados mistos.
+
+**Como tratar ausências?** Descreva o padrão e investigue causas. Compare exclusão e uma estratégia de imputação defensável. Em validação, aprenda os parâmetros no treino.
+
+**Poucas linhas são suficientes?** A conta é possível com ao menos duas linhas e variação. A estabilidade e a capacidade de generalizar podem ser baixas. Examine a sensibilidade.
+
+**E quando p supera n?** Depois da centralização, no máximo n − 1 componentes têm variância positiva. Prefira SVD econômica.
+
+**PCA e regressão resolvem o mesmo problema?** A PCA minimiza erros ortogonais no espaço escolhido. A regressão usual de y em x minimiza erros na direção de y.
+
+**PCA descobre grupos?** Ela não atribui classes. A aparente separação pode depender do par de eixos, da escala e da amostra.
+
+**Quando desconfiar da imagem?** Verifique extremos influentes, curvas, baixa qualidade de representação, eixos quase empatados e amostragem enviesada. Compare diferentes vistas.
+
+[Voltar ao curso](index.html#trilha)

@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual a dimensão dos dados das folhas?
+
+2. Quantas medidas tem a segunda flor?
+
+3. Quantos planos distintos existem com dois dos quatro eixos originais?
+
+4. Transponha a matriz das folhas. O que mudou?
+
+5. Uma coluna igual ao dobro do comprimento acrescenta uma direção independente?
+

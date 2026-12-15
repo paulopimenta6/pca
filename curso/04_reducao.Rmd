@@ -1,0 +1,63 @@
+---
+title: "Dois números podem virar um?"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "04_reducao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 1 · R e dimensionalidade &nbsp; / &nbsp; Aula 04 de 24</p>
+
+**Ao final desta aula** você avaliará o que uma representação reduzida conserva e o que ela perde.
+
+**Ponto de partida** Use as cinco folhas. A pergunta é como criar um único índice de tamanho.
+
+Abra [o script desta aula](scripts/04_reducao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Escolher uma coluna ou combinar duas?
+
+Guardar apenas o comprimento é simples. Nesse caso, toda a largura desaparece. Outra possibilidade é guardar uma média das duas medidas. Cada escolha responde a uma pergunta diferente.
+
+```{r indice}
+```
+
+B e C têm tamanhos 4 e 4. As formas são 1 e 2. A primeira coordenada resume o tamanho e a segunda revela a diferença entre as duas medidas. Somá-las recupera o comprimento. Subtraí-las recupera a largura.
+
+```{r recuperar}
+```
+
+## Uma decisão com consequências
+
+Se descartarmos a forma, não saberemos distinguir uma folha comprida e estreita de outra com a mesma soma de medidas. A PCA procura combinações lineares de comprimento unitário que guardem muita variância. Uma combinação linear soma medidas multiplicadas por pesos fixos.
+
+O tamanho acima usa pesos 1/2 e 1/2. A PCA usará outra normalização. Multiplicar um índice por mil aumenta sua dispersão sem acrescentar conteúdo. A restrição de comprimento evitará esse artifício.
+
+```{r comparar}
+```
+
+A dispersão inicial é 2,25 para tamanho e 0,25 para forma. A multiplicação por mil multiplica a variância por um milhão. Compare as duas primeiras medidas entre si, pois receberam a mesma normalização.
+
+**Erro frequente.** Uma direção de pequena variância pode separar exemplares de grande interesse. O objetivo científico também precisa orientar a escolha.
+
+**Em resumo.** A PCA é não supervisionada. Ela usa a geometria dos dados e dispensa uma resposta conhecida a prever.
+
+## Desafio do módulo
+
+Faça uma tabela de comprimento, largura e média. Desenhe os pares e escreva uma frase sobre o que a média oculta. Use os dois primeiros blocos para revisar sua resposta.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "04_reducao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 1](referencias.html#m1) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="03_dimensionalidade.html">← Quantos números descrevem uma folha?</a><a href="05_variancia.html">Medir a dispersão →</a></nav>

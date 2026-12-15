@@ -1,0 +1,66 @@
+---
+title: "Como a SVD reorganiza os dados"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "12_svd.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 3 · Álgebra e geometria &nbsp; / &nbsp; Aula 12 de 24</p>
+
+**Ao final desta aula** você relacionará a decomposição em valores singulares com a covariância.
+
+**Ponto de partida** Revise a decomposição espectral e a transposta. Trabalhe com a matriz centrada Z.
+
+Abra [o script desta aula](scripts/12_svd.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Uma tabela, três fatores
+
+A decomposição em valores singulares, abreviada SVD, escreve uma matriz retangular como $Z=UDV^\top$. Pense em V como direções das variáveis, D como a intensidade de cada direção e U como os padrões normalizados nas linhas. Na versão econômica, $q=\min(n,p)$.
+
+```{r fatores}
+```
+
+Observe as dimensões. U é 5 por 2, D é 2 por 2 e a transposta de V é 2 por 2. O R devolve somente a diagonal de D em `d`. O produto recompõe as cinco linhas centradas.
+
+## Onde aparecem as variâncias?
+
+Multiplique a transposta pela matriz original. Como $U^\top U=I$, os termos centrais simplificam.
+
+$$Z^\top Z=VDU^\top UDV^\top=VD^2V^\top$$
+
+Dividindo por $n-1$, encontramos os autovalores de S. Os escores podem ser calculados por $ZV=UD$.
+
+```{r ponte}
+```
+
+Os valores singulares são as raízes de 18 e 2. Seus quadrados divididos por quatro fornecem 4,5 e 0,5. Pequenas diferenças próximas de zero vêm da representação numérica.
+
+## Posto e precisão
+
+O posto conta quantas direções independentes existem. A centralização impõe uma relação entre as linhas, logo o posto é no máximo $\min(n-1,p)$. Formar $Z^\top Z$ eleva ao quadrado a razão entre os maiores e menores valores singulares positivos. Trabalhar diretamente em Z evita essa amplificação. É a estratégia de `prcomp`.
+
+**Erro frequente.** `f$d` contém valores singulares, não variâncias.
+
+**Em resumo.** SVD e decomposição espectral conduzem aos mesmos subespaços principais.
+
+## Desafio do módulo
+
+Acrescente uma cópia da largura. Preveja o posto, calcule a SVD e explique a última intensidade.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "12_svd.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 3](referencias.html#m3) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="11_autovalores.html">← Direções que permanecem na mesma reta</a><a href="13_otimizacao.html">Por que a PCA encontra a melhor reta? →</a></nav>

@@ -1,0 +1,75 @@
+---
+title: "Projeto guiado de qualidade do ar"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "22_airquality.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 6 · Aplicação e autonomia &nbsp; / &nbsp; Aula 22 de 24</p>
+
+**Ao final desta aula** você documentará uma PCA com dados faltantes, escalas heterogêneas e dependência temporal.
+
+**Ponto de partida** Use o roteiro da análise das flores. Agora as linhas representam dias e a unidade de cada coluna é diferente.
+
+Abra [o script desta aula](scripts/22_airquality.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## 1 · Defina a pergunta e a população
+
+Entre maio e setembro de 1973 em Nova York, que combinações de condições ambientais distinguem os dias observados? Trabalhe com ozônio em ppb, radiação solar em Langleys, vento em milhas por hora e temperatura máxima em °F. Mês e dia identificam datas. As medições vêm de pontos e horários diferentes. Consulte `?airquality` para avaliar a comparabilidade.
+
+## 2 · Audite o que está faltando
+
+```{r ausencias}
+```
+
+Há 37 ausências de ozônio e sete de radiação. Em dois dias faltam as duas medidas. Logo, 37 + 7 − 2 = 42 dias incompletos. A análise principal usa os 111 dias completos. Em junho sobram só nove de trinta. Uma média sobre casos completos dá a junho menos peso relativo.
+
+## 3 · Inspecione a escala e o formato
+
+```{r explorar_ar}
+```
+
+A distribuição de ozônio tem cauda à direita. Revise os extremos com as datas, sem excluí-los automaticamente. A correlação entre ozônio e temperatura é cerca de 0,70 e entre ozônio e vento cerca de −0,61. Esses valores descrevem associações na amostra.
+
+## 4 · Defina a métrica
+
+```{r ajuste_ar}
+```
+
+Sem padronização, a radiação tem desvio numérico próximo de 91, enquanto o vento fica perto de 3,56. A primeira direção concentra 88,98%. Para comparar variações relativas, centre e divida pelo desvio de cada medida. A primeira parcela cai para 59,00%.
+
+## 5 · Escolha o que mostrar
+
+```{r ler_ar}
+```
+
+A primeira direção opõe dias mais quentes e ricos em ozônio a dias com vento mais intenso. A segunda está especialmente ligada à radiação solar. O plano guarda 81,36%. Para reter pelo menos 90% neste exemplo, três eixos chegam a 93,26% e reduzem o RMSE padronizado de aproximadamente 0,430 para 0,258. Observe em particular o ganho para vento e temperatura em CP3.
+
+## 6 · Desafie o resultado
+
+```{r sensibilidade}
+```
+
+A mediana global devolve os 153 dias à tabela, mas cria medições artificiais concentradas no centro. A porcentagem acumulada em dois eixos passa a cerca de 78,14%. Essa comparação mede sensibilidade a uma decisão. Não estabelece qual seria o valor real das medições ausentes.
+
+**Erro frequente.** Tratar os dias como 111 experimentos independentes ignora sequências de condições meteorológicas. Evite generalizações anuais ou causais.
+
+**Em resumo.** Comunique o recorte temporal, a seleção dos dias, o objetivo de cada k e as limitações. Confira o [relatório completo](analise_airquality.html).
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "22_airquality.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 6](referencias.html#m6) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="21_reconstrucao.html">← Volte às medidas e projete novas flores</a><a href="23_limites.html">Teste os limites da análise →</a></nav>

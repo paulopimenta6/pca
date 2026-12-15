@@ -1,0 +1,43 @@
+---
+title: "Referências comentadas"
+lang: pt-BR
+---
+
+Os links externos são leituras complementares. O curso, os exemplos e as figuras ficam disponíveis localmente. No R, use `help("nome_da_funcao")` para consultar a versão instalada.
+
+## Módulo 1 · Linguagem e dados {#m1}
+
+- R Core Team. [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html). Consulte vetores, seleção de elementos, matrizes e funções.
+- R Core Team. [Edgar Anderson’s Iris Data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html). Origem das flores, unidades e espécies. O exemplo das cinco folhas é sintético e foi criado para este curso.
+
+## Módulo 2 · Estatística {#m2}
+
+- R Core Team. [Covariance and Correlation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) e [Scaling and Centering](https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html). Revise o divisor, a convenção de escala e as opções de valores ausentes.
+- Penn State. [STAT 505, lição 11](https://online.stat.psu.edu/stat505/Lesson11). Compare a PCA por covariância e por correlação.
+
+## Módulo 3 · Álgebra linear {#m3}
+
+- R Core Team. [eigen](https://stat.ethz.ch/R-manual/R-devel/library/base/html/eigen.html) e [svd](https://stat.ethz.ch/R-manual/R-devel/library/base/html/svd.html). Confira formas das matrizes, ordenação e convenções dos resultados.
+- Shalizi, C. R. [Advanced Data Analysis from an Elementary Point of View](https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf). O capítulo de componentes principais desenvolve a interpretação geométrica.
+
+## Módulo 4 · Fundamentos da PCA {#m4}
+
+- Pearson, K. (1901). [On Lines and Planes of Closest Fit to Systems of Points in Space](https://doi.org/10.1080/14786440109462720). Perspectiva geométrica histórica.
+- Hotelling, H. (1933). [Analysis of a Complex of Statistical Variables into Principal Components](https://doi.org/10.1037/h0071325). Formulação estatística clássica.
+- R Core Team. [prcomp](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html). SVD, sinais arbitrários, tolerância e projeção.
+
+## Módulo 5 · Interpretação {#m5}
+
+- Jolliffe, I. T. (2002). *Principal Component Analysis*, 2ª edição, Springer. Retenção, interpretação, gráficos e aplicações.
+- Horn, J. L. (1965). [A rationale and test for the number of factors in factor analysis](https://doi.org/10.1007/BF02289447). Origem da comparação com dados simulados. A aula 18 usa uma versão com percentil 95.
+- R Core Team. [Biplot for Principal Components](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/biplot.princomp.html). Veja a distribuição das escalas entre pontos e vetores.
+
+## Módulo 6 · Aplicação e limites {#m6}
+
+- R Core Team. [New York Air Quality Measurements](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/airquality.html). Fonte, unidades, horários e locais das medições de 1973.
+- Jolliffe, I. T. e Cadima, J. (2016). [Principal component analysis, a review and recent developments](https://pubmed.ncbi.nlm.nih.gov/26953178/). Revisão teórica e limites do método.
+- R Core Team. [R Data Import/Export](https://cran.r-project.org/doc/manuals/r-release/R-data.html). Consulte o tratamento de formatos e separadores.
+
+## Produção do curso
+
+[R Markdown](https://pkgs.rstudio.com/rmarkdown/reference/render_site.html) organiza a navegação. [Plotly para R](https://plotly.com/r/sliders/) gera os controles a partir dos cenários calculados em R.

@@ -1,0 +1,53 @@
+---
+title: "Morfologia de 150 flores"
+lang: pt-BR
+output:
+  html_document:
+    theme: null
+    math_method: mathml
+    self_contained: true
+---
+
+## Pergunta e desenho do estudo
+
+É possível representar em duas dimensões as variações relativas no comprimento e na largura das pétalas e sépalas? A base [iris](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html) reúne três espécies com 50 flores cada. Os rótulos servem somente para ler os gráficos. As linhas 102 e 143 coincidem nas medidas registradas. Não há evidência suficiente para descartar uma delas.
+
+```{r inicio, include=FALSE}
+source("R/iniciar.R", local = TRUE)
+source("R/relatorios.R", local = TRUE)
+base <- list(bruto = flores, x = flores, extras = iris[5], excluidos = character())
+grupos <- iris$Species
+unidades <- rep("cm", 4)
+nome <- "analise_iris"
+centrar <- padronizar <- TRUE
+k <- 2
+```
+
+```{r corpo, child="relatorios/_analise.Rmd"}
+```
+
+## Interpretação e sensibilidade
+
+As duas medidas de pétala variam juntas e têm fortes correlações com CP1. A largura da sépala responde principalmente a CP2. O plano distingue setosa, com sobreposição parcial das outras espécies. Essa leitura descritiva não mede acerto de classificação.
+
+A análise paralela a seguir compara cada autovalor a 1.000 tabelas de ruído normal independente. Apenas o primeiro supera o respectivo percentil 95. Para o objetivo de **representação gráfica com pelo menos 95% da variância**, manter o segundo eixo recupera a variação da largura da sépala.
+
+```{r sensibilidade, echo=FALSE}
+tabela(analise_paralela(flores))
+```
+
+Sem padronizar, a primeira parcela sobe de 72,96% para `r formatar(pca_svd(flores)$variancia$percentual[1])`%. O denominador agora soma variâncias em centímetros quadrados. Ao omitir uma das linhas coincidentes por sensibilidade, o acumulado padronizado no plano fica em `r formatar(pca_svd(unique(flores), TRUE)$variancia$acumulada[2])`%.
+
+## Estabilidade e conclusão
+
+```{r avaliar, echo=FALSE}
+tabela(estabilidade(flores))
+```
+
+Na reamostragem de 300 tabelas de flores com reposição, a primeira linha resume a distância entre os projetores dos planos, e as demais resumem os pesos alinhados de CP1. Os quantis são descritivos. O exercício não assegura representatividade de todas as populações de flores.
+
+Adote o plano para exploração das diferenças relativas. Preserve as quatro medidas para tarefas que precisem da resolução original. A conclusão vale para os exemplares medidos.
+
+```{r sessao, echo=FALSE}
+sessionInfo()
+```

@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Cada um dos cinco indivíduos oferece duas coordenadas.
+
+```{r resposta1}
+dim(folhas)
+```
+
+**2.** São quatro números em centímetros, mesmo quando uma figura só mostra três.
+
+```{r resposta2}
+flores[2, ]
+```
+
+**3.** Escolha dois sem considerar a ordem. Há seis combinações.
+
+```{r resposta3}
+combn(names(flores), 2)
+```
+
+**4.** As medidas passaram às linhas. Ajustar PCA agora trataria as duas medidas como indivíduos.
+
+```{r resposta4}
+t(as.matrix(folhas))
+```
+
+**5.** Ela aumenta o número de colunas, mas é determinada pelo comprimento. O posto permanece dois.
+
+```{r resposta5}
+qr(cbind(as.matrix(folhas), 2 * folhas$comprimento))$rank
+```
+
+</details>
+

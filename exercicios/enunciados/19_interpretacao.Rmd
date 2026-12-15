@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual medida mais contribui para CP2?
+
+2. Quanto cada variável contribui em média por eixo?
+
+3. Qual o escore de CP1 da terceira flor?
+
+4. Como descobrir a flor de maior contribuição para CP1?
+
+5. Qual o total de qualidade de cada observação em quatro eixos?
+

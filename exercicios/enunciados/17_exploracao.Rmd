@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quantas células quantitativas existem?
+
+2. Qual medida tem maior dispersão absoluta?
+
+3. Inspecione a amplitude da largura da sépala.
+
+4. A repetição decide se devemos excluir uma flor?
+
+5. Verifique a associação das pétalas só em setosa.
+

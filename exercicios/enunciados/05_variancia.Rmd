@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Calcule a média sem `mean`.
+
+2. Qual folha mais contribui para a soma quadrática?
+
+3. Some 100 a cada comprimento. O que muda?
+
+4. Multiplique por dez. Em que fator muda o desvio-padrão?
+
+5. Uma única observação permite estimar a variância amostral?
+

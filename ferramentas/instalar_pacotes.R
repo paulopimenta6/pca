@@ -1,0 +1,7 @@
+source("ferramentas/pacotes.R")
+faltam <- setdiff(pacotes, rownames(installed.packages()))
+if (length(faltam)) install.packages(faltam, repos = "https://cloud.r-project.org")
+stopifnot(all(vapply(pacotes, requireNamespace, logical(1), quietly = TRUE)))
+if (!rmarkdown::pandoc_available("2.11"))
+  stop("Para renderizar, instale Pandoc ou abra o projeto no RStudio.")
+message("Ambiente pronto para o curso.")

@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Some 4 e 8, depois 5 e 7 e acrescente 6. O total é 30 cm.
+
+```{r resposta1}
+sum(comprimentos)
+```
+
+**2.** O total cresce 5 e o divisor continua 5. A média cresce 1 cm.
+
+```{r resposta2}
+mean(c(4, 5, 6, 7, 13))
+```
+
+**3.** A divisão tem prioridade. O primeiro resultado é 7, o segundo é 5.
+
+```{r resposta3}
+c(4 + 6 / 2, (4 + 6) / 2)
+```
+
+**4.** R distingue maiúsculas. Só o segundo foi criado nesta aula.
+
+```{r resposta4}
+identical("Comprimentos", "comprimentos")
+```
+
+**5.** Abra `pca.Rproj`. A raiz correta permite resolver as referências relativas sem editar os scripts.
+
+```{r resposta5}
+file.exists("pca.Rproj")
+```
+
+</details>
+

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Quantas componentes guardar?</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Quantas componentes guardar?</h1>
+
+
+
+<p class="linha">
+Módulo 5 · Interpretação   /   Aula 18 de 24
+</p>
+<p><strong>Ao final desta aula</strong> você confrontará quatro
+critérios de retenção e explicará uma escolha.</p>
+<p><strong>Ponto de partida</strong> Parta das quatro variáveis
+quantitativas de iris padronizadas. Use o espectro completo como
+referência.</p>
+<p>Abra <a href="scripts/18_retencao.R">o script desta aula</a> no
+projeto. Execute os blocos na ordem, começando por
+<code>source("R/iniciar.R")</code> na raiz.</p>
+<div id="o-que-cada-eixo-acrescenta" class="section level2">
+<h2>O que cada eixo acrescenta?</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">pca_svd</span>(flores, <span class="cn">TRUE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">print</span>(m<span class="sc">$</span>variancia)</span></code></pre></div>
+<pre><code>##     eixo autovalor percentual acumulada
+## CP1  CP1  2.918498   72.96245    72.962
+## CP2  CP2  0.914030   22.85076    95.813
+## CP3  CP3  0.146757    3.66892    99.482
+## CP4  CP4  0.020715    0.51787   100.000</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">grafico_variancia</span>(m)</span></code></pre></div>
+<p><img src="18_retencao_files/figure-html/espectro-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">screeplot</span>(<span class="fu">prcomp</span>(flores, <span class="at">scale. =</span> <span class="cn">TRUE</span>), <span class="at">type =</span> <span class="st">&quot;lines&quot;</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>          <span class="at">main =</span> <span class="st">&quot;Queda da variância por eixo&quot;</span>)</span></code></pre></div>
+<p><img src="18_retencao_files/figure-html/espectro-2.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p>A curva da primeira figura acumula as parcelas individuais. A
+segunda, o gráfico de sedimentação ou scree plot, mostra as variâncias.
+Procure o ponto em que novos eixos acrescentam pouco. O cotovelo é uma
+leitura visual e pode ser ambíguo. Aqui o primeiro eixo retém 72,96% e
+os dois primeiros 95,81%.</p>
+</div>
+<div id="dois-critérios-dão-respostas-diferentes"
+class="section level2">
+<h2>Dois critérios dão respostas diferentes</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">which</span>(m<span class="sc">$</span>variancia<span class="sc">$</span>acumulada <span class="sc">&gt;=</span> <span class="dv">95</span>)[<span class="dv">1</span>])</span></code></pre></div>
+<pre><code>## [1] 2</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">which</span>(m<span class="sc">$</span>autovalores <span class="sc">&gt;</span> <span class="dv">1</span>))</span></code></pre></div>
+<pre><code>## CP1 
+##   1</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(k) <span class="fu">avaliar_reconstrucao</span>(m, k)<span class="sc">$</span>rmse))</span></code></pre></div>
+<pre><code>## [1] 5.1824e-01 2.0393e-01 7.1723e-02 6.4320e-16</code></pre>
+<p>Para ilustrar um orçamento de perda de até 5% da variância,
+selecionamos dois eixos. Já o critério de Kaiser guarda autovalores
+acima de um na matriz de correlação, a variância média de uma medida
+padronizada. Ele conservaria apenas o primeiro. O erro por célula na
+escala padronizada cai de 0,518 para 0,204 ao incluir CP2.</p>
+</div>
+<div id="compare-com-ruído" class="section level2">
+<h2>Compare com ruído</h2>
+<p>A análise paralela pergunta se o autovalor de cada posição supera o
+que obteríamos em tabelas sem associação linear populacional. Para cada
+repetição gere 150 linhas e quatro colunas normais independentes.
+Calcule a matriz de correlação e ordene seus autovalores. Reúna os mil
+valores de cada posição e encontre o percentil 95.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">print</span>(analise_paralela)</span></code></pre></div>
+<pre><code>## function (x, repeticoes = 1000, semente = 2026) 
+## {
+##     x &lt;- validar_dados(x, TRUE)
+##     set.seed(semente)
+##     sim &lt;- replicate(repeticoes, {
+##         ruido &lt;- matrix(rnorm(length(x)), nrow(x), ncol(x))
+##         eigen(cor(ruido), symmetric = TRUE, only.values = TRUE)$values
+##     })
+##     corte &lt;- apply(sim, 1, quantile, probs = 0.95)
+##     observado &lt;- eigen(cor(x), symmetric = TRUE, only.values = TRUE)$values
+##     data.frame(eixo = seq_along(corte), observado, corte, acima = observado &gt; 
+##         corte)
+## }</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>comparacao <span class="ot">&lt;-</span> <span class="fu">analise_paralela</span>(flores, <span class="at">repeticoes =</span> <span class="dv">1000</span>, <span class="at">semente =</span> <span class="dv">2026</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">print</span>(comparacao)</span></code></pre></div>
+<pre><code>##   eixo observado  corte acima
+## 1    1  2.918498 1.2927  TRUE
+## 2    2  0.914030 1.1122 FALSE
+## 3    3  0.146757 1.0007 FALSE
+## 4    4  0.020715 0.9050 FALSE</code></pre>
+<p>A primeira raiz observada, cerca de 2,92, supera o corte simulado. A
+segunda, cerca de 0,91, fica abaixo. Essa referência depende do modelo
+nulo e da amostra. O percentil do ruído e a porcentagem acumulada de
+variância medem coisas diferentes.</p>
+</div>
+<div id="registre-a-decisão" class="section level2">
+<h2>Registre a decisão</h2>
+<p>Para desenhar as flores em um plano preservando ao menos 95% da
+dispersão padronizada, use duas componentes. Registre que Kaiser e a
+simulação favorecem uma direção predominante. A segunda ajuda a
+representar a largura da sépala, como veremos na próxima aula.</p>
+<p><strong>Erro frequente.</strong> O menor erro no próprio conjunto
+sempre favorece manter todas as dimensões. É preciso explicitar o custo
+de guardar mais eixos.</p>
+<p><strong>Em resumo.</strong> Escolha k para um objetivo e apresente a
+evidência contrária.</p>
+</div>
+<div id="pratique" class="section level2">
+<h2>Pratique</h2>
+<p>Anote a previsão antes de rodar o código. Confira a justificativa
+depois de tentar.</p>
+<ol style="list-style-type: decimal">
+<li><p>Quantos eixos atingem 99%?</p></li>
+<li><p>Quanto se perde no plano?</p></li>
+<li><p>Por que o ponto de corte de Kaiser é um?</p></li>
+<li><p>Repita a simulação com outra semente.</p></li>
+<li><p>Qual a redução no erro ao passar de dois para três
+eixos?</p></li>
+</ol>
+<details class="resposta">
+<summary>
+Conferir as cinco soluções comentadas
+</summary>
+<p><strong>1.</strong> A terceira componente eleva a parcela acumulada a
+99,48%.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">which</span>(m<span class="sc">$</span>variancia<span class="sc">$</span>acumulada <span class="sc">&gt;=</span> <span class="dv">99</span>)[<span class="dv">1</span>]</span></code></pre></div>
+<pre><code>## [1] 3</code></pre>
+<p><strong>2.</strong> Subtraia a soma das duas primeiras parcelas de
+cem. Sobram aproximadamente 4,19%.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="dv">100</span> <span class="sc">-</span> m<span class="sc">$</span>variancia<span class="sc">$</span>acumulada[<span class="dv">2</span>]</span></code></pre></div>
+<pre><code>## [1] 4.1868</code></pre>
+<p><strong>3.</strong> Na correlação o traço vale p. A média dos p
+autovalores é um.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">mean</span>(m<span class="sc">$</span>autovalores)</span></code></pre></div>
+<pre><code>## [1] 1</code></pre>
+<p><strong>4.</strong> Os cortes variam um pouco por erro de Monte
+Carlo. Compare a decisão por eixo.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">analise_paralela</span>(flores, <span class="dv">1000</span>, <span class="dv">47</span>)</span></code></pre></div>
+<pre><code>##   eixo observado   corte acima
+## 1    1  2.918498 1.29479  TRUE
+## 2    2  0.914030 1.11160 FALSE
+## 3    3  0.146757 0.99622 FALSE
+## 4    4  0.020715 0.90497 FALSE</code></pre>
+<p><strong>5.</strong> Subtraia as raízes dos erros médios na escala
+padronizada. O ganho é aproximadamente 0,132.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">avaliar_reconstrucao</span>(m, <span class="dv">2</span>)<span class="sc">$</span>rmse <span class="sc">-</span> <span class="fu">avaliar_reconstrucao</span>(m, <span class="dv">3</span>)<span class="sc">$</span>rmse</span></code></pre></div>
+<pre><code>## [1] 0.13221</code></pre>
+</details>
+<p><strong>Para aprofundar</strong> · <a
+href="referencias.html#m5">Fontes do módulo 5</a> · <a
+href="glossario.html">Glossário</a> · <a
+href="apendices.html">Apêndices</a></p>
+<nav class="passos">
+<a href="17_exploracao.html">← Conheça as 150
+flores</a><a href="19_interpretacao.html">Quem define o eixo e quem ele
+representa? →</a>
+</nav>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

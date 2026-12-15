@@ -1,0 +1,35 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Multiplique 150 linhas por quatro colunas. Nenhuma das 600 células está ausente.
+
+```{r resposta1}
+prod(dim(flores))
+```
+
+**2.** Compare desvios em centímetros. O comprimento da pétala tem o maior valor.
+
+```{r resposta2}
+sort(sapply(flores, sd), decreasing = TRUE)
+```
+
+**3.** O intervalo observado vai de 2 a 4,4 cm. A amplitude é 2,4 cm.
+
+```{r resposta3}
+range(flores$Sepal.Width)
+diff(range(flores$Sepal.Width))
+```
+
+**4.** Não. A igualdade pode refletir a resolução da medição. Trate a remoção como análise de sensibilidade.
+
+```{r resposta4}
+pca_svd(unique(flores), TRUE)$variancia
+```
+
+**5.** A relação dentro do grupo é bem menor que a global. Separação entre grupos também pode gerar correlação.
+
+```{r resposta5}
+cor(flores[iris$Species == "setosa", 3:4])
+```
+
+</details>
+

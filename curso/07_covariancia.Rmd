@@ -1,0 +1,61 @@
+---
+title: "Como duas medidas variam juntas"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "07_covariancia.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 2 · Fundamentos estatísticos &nbsp; / &nbsp; Aula 07 de 24</p>
+
+**Ao final desta aula** você construirá uma matriz de covariância e distinguirá associação linear de independência.
+
+**Ponto de partida** Você precisará dos desvios, da variância amostral e da raiz quadrada.
+
+Abra [o script desta aula](scripts/07_covariancia.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Multiplique desvios correspondentes
+
+Se ambas as medidas estão acima da média, o produto dos desvios é positivo. O mesmo acontece quando ambas estão abaixo. Desvios com sinais opostos produzem parcelas negativas.
+
+```{r produtos}
+```
+
+$$s_{xy}=\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{n-1}$$
+
+As parcelas são 4, 0, 0, 2 e 2. Dividindo 8 por 4, obtemos 2 cm². Os pontos A, D e E sustentam a associação positiva. Trocar a ordem dos fatores preserva o produto.
+
+## Organize as relações
+
+```{r matriz_cov}
+```
+
+Na diagonal de `s`, uma variável é combinada consigo mesma e obtemos sua variância. Fora da diagonal os termos são covariâncias. A correlação $r=s_{xy}/(s_xs_y)$ cancela as unidades e fica entre −1 e 1. Aqui $2/2{,}5=0{,}8$.
+
+## Quando a correlação engana
+
+```{r curva}
+```
+
+O segundo valor é determinado pelo primeiro. Mesmo assim, os produtos dos desvios se cancelam por simetria. Correlação linear zero é compatível com dependência.
+
+**Erro frequente.** Correlação não determina causa. Uma terceira variável pode influenciar ambas.
+
+**Em resumo.** A PCA descreverá a estrutura linear contida nessa matriz simétrica.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "07_covariancia.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 2](referencias.html#m2) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="06_centralizacao.html">← Levar a origem ao centro</a><a href="08_padronizacao.html">Quando a unidade muda a resposta →</a></nav>

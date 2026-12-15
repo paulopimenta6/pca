@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Divida a soma 30 pela quantidade 5.
+
+```{r resposta1}
+sum(x) / length(x)
+```
+
+**2.** A e E empatam. Cada uma contribui com 4 dos 10 cm².
+
+```{r resposta2}
+which(d^2 == max(d^2))
+```
+
+**3.** A média cresce 100. Cada desvio permanece igual, assim como a variância.
+
+```{r resposta3}
+c(mean(x + 100), var(x + 100))
+```
+
+**4.** A variância multiplica por cem e sua raiz por dez.
+
+```{r resposta4}
+sd(10 * x) / sd(x)
+```
+
+**5.** Com n igual a um, o denominador vale zero. O R devolve NA.
+
+```{r resposta5}
+var(4)
+```
+
+</details>
+

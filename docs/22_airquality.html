@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Projeto guiado de qualidade do ar</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } /* Alert */
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #204a87; } /* Attribute */
+code span.bn { color: #0000cf; } /* BaseN */
+code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4e9a06; } /* Char */
+code span.cn { color: #8f5902; } /* Constant */
+code span.co { color: #8f5902; font-style: italic; } /* Comment */
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+code span.dt { color: #204a87; } /* DataType */
+code span.dv { color: #0000cf; } /* DecVal */
+code span.er { color: #a40000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #0000cf; } /* Float */
+code span.fu { color: #204a87; font-weight: bold; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+code span.ot { color: #8f5902; } /* Other */
+code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+code span.ss { color: #4e9a06; } /* SpecialString */
+code span.st { color: #4e9a06; } /* String */
+code span.va { color: #000000; } /* Variable */
+code span.vs { color: #4e9a06; } /* VerbatimString */
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Projeto guiado de qualidade do ar</h1>
+
+
+
+<p class="linha">
+Módulo 6 · Aplicação e autonomia   /   Aula 22 de 24
+</p>
+<p><strong>Ao final desta aula</strong> você documentará uma PCA com
+dados faltantes, escalas heterogêneas e dependência temporal.</p>
+<p><strong>Ponto de partida</strong> Use o roteiro da análise das
+flores. Agora as linhas representam dias e a unidade de cada coluna é
+diferente.</p>
+<p>Abra <a href="scripts/22_airquality.R">o script desta aula</a> no
+projeto. Execute os blocos na ordem, começando por
+<code>source("R/iniciar.R")</code> na raiz.</p>
+<div id="defina-a-pergunta-e-a-população" class="section level2">
+<h2>1 · Defina a pergunta e a população</h2>
+<p>Entre maio e setembro de 1973 em Nova York, que combinações de
+condições ambientais distinguem os dias observados? Trabalhe com ozônio
+em ppb, radiação solar em Langleys, vento em milhas por hora e
+temperatura máxima em °F. Mês e dia identificam datas. As medições vêm
+de pontos e horários diferentes. Consulte <code>?airquality</code> para
+avaliar a comparabilidade.</p>
+</div>
+<div id="audite-o-que-está-faltando" class="section level2">
+<h2>2 · Audite o que está faltando</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">summary</span>(ambiente))</span></code></pre></div>
+<pre><code>##      Ozone          Solar.R         Wind            Temp     
+##  Min.   :  1.0   Min.   :  7   Min.   : 1.70   Min.   :56.0  
+##  1st Qu.: 18.0   1st Qu.:116   1st Qu.: 7.40   1st Qu.:72.0  
+##  Median : 31.5   Median :205   Median : 9.70   Median :79.0  
+##  Mean   : 42.1   Mean   :186   Mean   : 9.96   Mean   :77.9  
+##  3rd Qu.: 63.2   3rd Qu.:259   3rd Qu.:11.50   3rd Qu.:85.0  
+##  Max.   :168.0   Max.   :334   Max.   :20.70   Max.   :97.0  
+##  NAs    :37      NAs    :7</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">colSums</span>(<span class="fu">is.na</span>(ambiente)))</span></code></pre></div>
+<pre><code>##   Ozone Solar.R    Wind    Temp 
+##      37       7       0       0</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>ok <span class="ot">&lt;-</span> <span class="fu">complete.cases</span>(ambiente)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(<span class="at">mes =</span> airquality<span class="sc">$</span>Month, <span class="at">completo =</span> ok))</span></code></pre></div>
+<pre><code>##    completo
+## mes FALSE TRUE
+##   5     7   24
+##   6    21    9
+##   7     5   26
+##   8     8   23
+##   9     1   29</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(<span class="at">ozonio =</span> <span class="fu">is.na</span>(ambiente<span class="sc">$</span>Ozone), <span class="at">sol =</span> <span class="fu">is.na</span>(ambiente<span class="sc">$</span>Solar.R)))</span></code></pre></div>
+<pre><code>##        sol
+## ozonio  FALSE TRUE
+##   FALSE   111    5
+##   TRUE     35    2</code></pre>
+<p>Há 37 ausências de ozônio e sete de radiação. Em dois dias faltam as
+duas medidas. Logo, 37 + 7 − 2 = 42 dias incompletos. A análise
+principal usa os 111 dias completos. Em junho sobram só nove de trinta.
+Uma média sobre casos completos dá a junho menos peso relativo.</p>
+</div>
+<div id="inspecione-a-escala-e-o-formato" class="section level2">
+<h2>3 · Inspecione a escala e o formato</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">apply</span>(ar, <span class="dv">2</span>, sd))</span></code></pre></div>
+<pre><code>##   Ozone Solar.R    Wind    Temp 
+## 33.2760 91.1523  3.5577  9.5300</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(<span class="fu">cor</span>(ar), <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>##          Ozone Solar.R   Wind   Temp
+## Ozone    1.000   0.348 -0.612  0.699
+## Solar.R  0.348   1.000 -0.127  0.294
+## Wind    -0.612  -0.127  1.000 -0.497
+## Temp     0.699   0.294 -0.497  1.000</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">tema</span>()</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">hist</span>(ar<span class="sc">$</span>Ozone, <span class="at">col =</span> <span class="st">&quot;#aed7cb&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Ozônio nos dias completos&quot;</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Partes por bilhão&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Dias&quot;</span>)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/explorar_ar-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">boxplot</span>(Ozone <span class="sc">~</span> Month, airquality[ok, ], <span class="at">xlab =</span> <span class="st">&quot;Mês&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Ozônio em ppb&quot;</span>)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/explorar_ar-2.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">pairs</span>(ar, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">&quot;#12665d80&quot;</span>)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/explorar_ar-3.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p>A distribuição de ozônio tem cauda à direita. Revise os extremos com
+as datas, sem excluí-los automaticamente. A correlação entre ozônio e
+temperatura é cerca de 0,70 e entre ozônio e vento cerca de −0,61. Esses
+valores descrevem associações na amostra.</p>
+</div>
+<div id="defina-a-métrica" class="section level2">
+<h2>4 · Defina a métrica</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>bruto <span class="ot">&lt;-</span> <span class="fu">pca_svd</span>(ar)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">pca_svd</span>(ar, <span class="cn">TRUE</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="fu">print</span>(bruto<span class="sc">$</span>variancia)</span></code></pre></div>
+<pre><code>##     eixo autovalor percentual acumulada
+## CP1  CP1 8470.5342   88.98078    88.981
+## CP2  CP2  996.7931   10.47105    99.452
+## CP3  CP3   44.5699    0.46819    99.920
+## CP4  CP4    7.6128    0.07997   100.000</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">print</span>(modelo<span class="sc">$</span>variancia)</span></code></pre></div>
+<pre><code>##     eixo autovalor percentual acumulada
+## CP1  CP1   2.35990    58.9975    58.997
+## CP2  CP2   0.89468    22.3669    81.364
+## CP3  CP3   0.47575    11.8937    93.258
+## CP4  CP4   0.26968     6.7419   100.000</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">print</span>(modelo<span class="sc">$</span>vetores)</span></code></pre></div>
+<pre><code>##              CP1       CP2      CP3      CP4
+## Ozone    0.58900 -0.062791  0.11464 -0.79749
+## Solar.R  0.31691  0.898447 -0.27773  0.12340
+## Wind    -0.49704  0.430218  0.69054 -0.30170
+## Temp     0.55281 -0.061337  0.65794  0.50770</code></pre>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="fu">grafico_variancia</span>(modelo)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/ajuste_ar-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<p>Sem padronização, a radiação tem desvio numérico próximo de 91,
+enquanto o vento fica perto de 3,56. A primeira direção concentra
+88,98%. Para comparar variações relativas, centre e divida pelo desvio
+de cada medida. A primeira parcela cai para 59,00%.</p>
+</div>
+<div id="escolha-o-que-mostrar" class="section level2">
+<h2>5 · Escolha o que mostrar</h2>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">tema</span>()</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a><span class="fu">ver_escores</span>(modelo)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/ler_ar-1.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">circulo</span>(modelo)</span></code></pre></div>
+<p><img src="22_airquality_files/figure-html/ler_ar-2.png" alt="" width="100%" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">indicadores</span>(modelo)<span class="sc">$</span>correlacoes)</span></code></pre></div>
+<pre><code>##              CP1       CP2       CP3      CP4
+## Ozone    0.90483 -0.059393  0.079073 -0.41414
+## Solar.R  0.48683  0.849817 -0.191564  0.06408
+## Wind    -0.76355  0.406931  0.476295 -0.15668
+## Temp     0.84922 -0.058017  0.453810  0.26365</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">sapply</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(k) <span class="fu">avaliar_reconstrucao</span>(modelo, k)<span class="sc">$</span>rmse))</span></code></pre></div>
+<pre><code>## [1] 0.42974 0.25848</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">rowSums</span>(<span class="fu">indicadores</span>(modelo)<span class="sc">$</span>cos2_var[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>##   Ozone Solar.R    Wind    Temp 
+## 0.82224 0.95920 0.74860 0.72455</code></pre>
+<p>A primeira direção opõe dias mais quentes e ricos em ozônio a dias
+com vento mais intenso. A segunda está especialmente ligada à radiação
+solar. O plano guarda 81,36%. Para reter pelo menos 90% neste exemplo,
+três eixos chegam a 93,26% e reduzem o RMSE padronizado de
+aproximadamente 0,430 para 0,258. Observe em particular o ganho para
+vento e temperatura em CP3.</p>
+</div>
+<div id="desafie-o-resultado" class="section level2">
+<h2>6 · Desafie o resultado</h2>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>preenchida <span class="ot">&lt;-</span> <span class="fu">imputar_mediana</span>(ambiente)</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>alternativa <span class="ot">&lt;-</span> <span class="fu">pca_svd</span>(preenchida, <span class="cn">TRUE</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a><span class="fu">print</span>(alternativa<span class="sc">$</span>variancia)</span></code></pre></div>
+<pre><code>##     eixo autovalor percentual acumulada
+## CP1  CP1   2.17373    54.3432    54.343
+## CP2  CP2   0.95175    23.7937    78.137
+## CP3  CP3   0.49891    12.4726    90.610
+## CP4  CP4   0.37562     9.3905   100.000</code></pre>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">distancia_subespaco</span>(modelo<span class="sc">$</span>vetores[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], alternativa<span class="sc">$</span>vetores[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]))</span></code></pre></div>
+<pre><code>## [1] 0.071925</code></pre>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(<span class="fu">sort</span>(<span class="fu">avaliar_reconstrucao</span>(modelo, <span class="dv">2</span>)<span class="sc">$</span>por_linha,</span>
+<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>                <span class="at">decreasing =</span> <span class="cn">TRUE</span>)))</span></code></pre></div>
+<pre><code>## 1973-08-25 1973-09-06 1973-06-17 1973-05-09 1973-05-07 1973-07-01 
+##     5.5304     3.0832     2.8041     2.7947     2.4261     2.0667</code></pre>
+<p>A mediana global devolve os 153 dias à tabela, mas cria medições
+artificiais concentradas no centro. A porcentagem acumulada em dois
+eixos passa a cerca de 78,14%. Essa comparação mede sensibilidade a uma
+decisão. Não estabelece qual seria o valor real das medições
+ausentes.</p>
+<p><strong>Erro frequente.</strong> Tratar os dias como 111 experimentos
+independentes ignora sequências de condições meteorológicas. Evite
+generalizações anuais ou causais.</p>
+<p><strong>Em resumo.</strong> Comunique o recorte temporal, a seleção
+dos dias, o objetivo de cada k e as limitações. Confira o <a
+href="analise_airquality.html">relatório completo</a>.</p>
+</div>
+<div id="pratique" class="section level2">
+<h2>Pratique</h2>
+<p>Anote a previsão antes de rodar o código. Confira a justificativa
+depois de tentar.</p>
+<ol style="list-style-type: decimal">
+<li><p>Em qual mês houve mais exclusões?</p></li>
+<li><p>Quantos dias perderam só a radiação?</p></li>
+<li><p>Em qual data ocorreu o máximo de ozônio entre os dias
+completos?</p></li>
+<li><p>Qual componente representa melhor a radiação?</p></li>
+<li><p>Quanto se ganha ao incluir a terceira componente?</p></li>
+</ol>
+<details class="resposta">
+<summary>
+Conferir as cinco soluções comentadas
+</summary>
+<p><strong>1.</strong> Junho teve 21 dias incompletos. A perda afeta a
+representatividade desse mês.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">table</span>(airquality<span class="sc">$</span>Month[<span class="sc">!</span>ok])</span></code></pre></div>
+<pre><code>## 
+##  5  6  7  8  9 
+##  7 21  5  8  1</code></pre>
+<p><strong>2.</strong> Dos sete sem radiação, dois também não tinham
+ozônio. Sobram cinco.</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(ambiente<span class="sc">$</span>Solar.R) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(ambiente<span class="sc">$</span>Ozone))</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<p><strong>3.</strong> Localize a posição máxima e recupere o nome da
+linha. Consulte o registro antes de tomar decisões sobre extremos.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>ar[<span class="fu">which.max</span>(ar<span class="sc">$</span>Ozone), ]</span></code></pre></div>
+<pre><code>##            Ozone Solar.R Wind Temp
+## 1973-08-25   168     238  3.4   81</code></pre>
+<p><strong>4.</strong> Compare correlações ao quadrado. CP2 responde
+pela maior parcela dessa medida.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a><span class="fu">indicadores</span>(modelo)<span class="sc">$</span>cos2_var[<span class="st">&quot;Solar.R&quot;</span>, ]</span></code></pre></div>
+<pre><code>##       CP1       CP2       CP3       CP4 
+## 0.2370073 0.7221897 0.0366968 0.0041062</code></pre>
+<p><strong>5.</strong> A parcela individual de CP3 é aproximadamente
+11,89 pontos percentuais.</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a>modelo<span class="sc">$</span>variancia<span class="sc">$</span>percentual[<span class="dv">3</span>]</span></code></pre></div>
+<pre><code>## [1] 11.894</code></pre>
+</details>
+<p><strong>Para aprofundar</strong> · <a
+href="referencias.html#m6">Fontes do módulo 6</a> · <a
+href="glossario.html">Glossário</a> · <a
+href="apendices.html">Apêndices</a></p>
+<nav class="passos">
+<a href="21_reconstrucao.html">← Volte às medidas e projete novas
+flores</a><a href="23_limites.html">Teste os limites da análise →</a>
+</nav>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

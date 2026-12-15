@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** A terceira componente eleva a parcela acumulada a 99,48%.
+
+```{r resposta1}
+which(m$variancia$acumulada >= 99)[1]
+```
+
+**2.** Subtraia a soma das duas primeiras parcelas de cem. Sobram aproximadamente 4,19%.
+
+```{r resposta2}
+100 - m$variancia$acumulada[2]
+```
+
+**3.** Na correlação o traço vale p. A média dos p autovalores é um.
+
+```{r resposta3}
+mean(m$autovalores)
+```
+
+**4.** Os cortes variam um pouco por erro de Monte Carlo. Compare a decisão por eixo.
+
+```{r resposta4}
+analise_paralela(flores, 1000, 47)
+```
+
+**5.** Subtraia as raízes dos erros médios na escala padronizada. O ganho é aproximadamente 0,132.
+
+```{r resposta5}
+avaliar_reconstrucao(m, 2)$rmse - avaliar_reconstrucao(m, 3)$rmse
+```
+
+</details>
+

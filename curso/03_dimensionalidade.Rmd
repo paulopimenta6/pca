@@ -1,0 +1,63 @@
+---
+title: "Quantos números descrevem uma folha?"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "03_dimensionalidade.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 1 · R e dimensionalidade &nbsp; / &nbsp; Aula 03 de 24</p>
+
+**Ao final desta aula** você identificará a dimensão de uma observação e distinguirá colunas ativas de rótulos.
+
+**Ponto de partida** Use a indexação da aula 2. Leia cada par ordenado da esquerda para a direita.
+
+Abra [o script desta aula](scripts/03_dimensionalidade.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Uma medida, uma posição
+
+Uma folha com comprimento 5 ocupa a posição 5 numa régua. Se anotarmos também a largura 3, ela passa a ser o ponto (5, 3). Uma terceira medida exigiria um eixo adicional. A dimensão de entrada é o número de medidas ativas por observação, independentemente da quantidade de folhas.
+
+```{r duas_vistas}
+```
+
+`rep(0, 5)` desenha uma linha horizontal auxiliar. Ela não acrescenta dados. `asp = 1` reserva o mesmo espaço para um centímetro nos dois eixos. Observe como B e C trocam de ordem quando comparamos as larguras em vez dos comprimentos.
+
+## Do plano ao espaço
+
+Na base `iris` cada linha representa uma flor. A sépala é uma estrutura externa da flor. A pétala fica mais internamente. Há medidas de comprimento e largura de ambas, todas em centímetros.
+
+```{r espaco}
+```
+
+`dim` devolve linhas e colunas, nessa ordem. Aqui temos 150 pontos em quatro dimensões. O desenho exibe as colunas 1, 3 e 4. A largura da sépala ficou de fora. A cor identifica a espécie.
+
+## Gire a nuvem
+
+Arraste o controle para girar a nuvem tridimensional em passos de 15°. O desenho mostra a vista de uma câmera levemente elevada. O centro coincide com a média das três medidas. Verde representa setosa, laranja representa versicolor e azul representa virginica. Passe o cursor sobre um ponto para conferir sua espécie e seu número.
+
+Compare 0°, 90° e 180°. Em qual vista as flores de grupos diferentes parecem mais próximas? O ponto de vista alterou a imagem, embora as coordenadas originais sejam as mesmas. Em 360° você volta exatamente à orientação inicial.
+
+```{r 3d, echo=FALSE, fig.height=5.7}
+```
+
+**Erro frequente.** Contar `Species` como quinta dimensão quantitativa atribuiria uma distância artificial às espécies.
+
+**Em resumo.** Uma vista mostra parte da estrutura. A PCA procura vistas que preservem a dispersão segundo um critério explícito.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "03_dimensionalidade.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 1](referencias.html#m1) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="02_fundamentos_r.html">← Da primeira linha à tabela</a><a href="04_reducao.html">Dois números podem virar um? →</a></nav>

@@ -1,0 +1,45 @@
+---
+pagetitle: "PCA em R • Da primeira medida à análise completa"
+lang: pt-BR
+---
+
+<div class="capa">
+<div>
+<span class="linha">Estatística multivariada · Curso livre</span>
+<h1>Análise de componentes principais em R</h1>
+<p>Como resumir várias medidas em poucos números? Comece com cinco folhas e termine com uma análise dos seus próprios dados.</p>
+<a class="botao" href="01_ambiente.html">Começar pela aula 01 →</a>
+</div>
+<figure>
+<img src="capa.svg" alt="Cinco folhas projetadas ortogonalmente na diagonal de 45 graus. B coincide com C e D com E." />
+<figcaption>Uma direção guarda 90% da variância das folhas.</figcaption>
+</figure>
+</div>
+
+## Como estudar
+
+Leia uma aula por vez. Faça uma previsão, rode o bloco no RStudio e explique a diferença entre sua previsão e a saída. As figuras funcionam no navegador. Para executar os scripts, abra o projeto completo em R. Há cinco exercícios com soluções ao final de cada aula.
+
+## Trilha de estudos {#trilha}
+
+```{r roteiro, echo=FALSE, results='asis'}
+arquivos <- sort(list.files(pattern = "^[0-9].*Rmd$"))
+modulos <- c("R e dimensionalidade", "Fundamentos estatísticos", "Álgebra e geometria",
+             "Construção da PCA", "Interpretação", "Aplicação e autonomia")
+grupos <- rep(1:6, c(4, 4, 4, 4, 5, 3))
+cat('<div class="trilha">')
+for (i in seq_along(modulos)) {
+  cat(sprintf('<section><span class="indice">Módulo %02d</span><h3>%s</h3>', i, modulos[i]))
+  for (j in which(grupos[seq_along(arquivos)] == i)) {
+    a <- arquivos[j]
+    cat(sprintf('<a href="%s"><small>%02d</small>%s</a>', sub("Rmd$", "html", a),
+                j, rmarkdown::yaml_front_matter(a)$title))
+  }
+  cat('</section>')
+}
+cat('</div>')
+```
+
+## Consulte durante a prática
+
+[Glossário de termos](glossario.html) · [Demonstrações matemáticas](apendices.html) · [Relatórios e desafios](pratica.html) · [Bibliografia](referencias.html)

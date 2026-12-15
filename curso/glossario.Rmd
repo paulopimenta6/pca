@@ -1,0 +1,55 @@
+---
+title: "Glossário de PCA"
+lang: pt-BR
+---
+
+Leia a coluna central para recordar o conceito e use a última como uma pequena experiência. Nas expressões abaixo, execute primeiro `source("R/iniciar.R")`, seguido de `m <- pca_svd(folhas)` e `z <- m$z`.
+
+## Medidas e preparo
+
+| Termo | Ideia e definição | Exemplo em R |
+|---|---|---|
+| Observação (observation) | Unidade estudada. Cada linha contém suas p coordenadas. | `folhas["A", ]` |
+| Dimensionalidade (dimensionality) | Número de coordenadas ativas por indivíduo, aqui p = 2. | `ncol(folhas)` |
+| Centroide (centroid) | Vetor de médias, aqui (6, 3). | `colMeans(folhas)` |
+| Centralização (centering) | Subtrair o centroide de cada linha. | `centralizar_dados(folhas)` |
+| Variância (variance) | Soma de desvios quadráticos dividida por n − 1 na amostra. | `var(folhas[, 1])` |
+| Desvio-padrão (standard deviation) | Raiz da variância, na unidade original. | `sd(folhas[, 1])` |
+| Padronização (standardization) | Centrar e dividir pelo desvio amostral de cada coluna. | `scale(folhas)` |
+| Covariância (covariance) | Soma de produtos centrados dividida por n − 1. | `cov(folhas)` |
+| Correlação (correlation) | Covariância de duas colunas padronizadas, entre −1 e 1. | `cor(folhas)` |
+
+## Geometria e decomposição
+
+| Termo | Ideia e definição | Exemplo em R |
+|---|---|---|
+| Vetor (vector) | Lista ordenada de coordenadas de um ponto ou direção. | `c(1, 1)` |
+| Matriz (matrix) | Arranjo retangular com n linhas e p colunas. | `as.matrix(folhas)` |
+| Transposta (transpose) | Troca os índices de linha e coluna. | `t(z)` |
+| Norma (norm) | Comprimento. Na norma euclidiana, raiz da soma dos quadrados. | `sqrt(sum(z[1, ]^2))` |
+| Produto interno (inner product) | Soma de produtos coordenada a coordenada. | `sum(z[1, ] * z[2, ])` |
+| Ortogonalidade (orthogonality) | Produto interno zero. | `sum(c(1,1) * c(-1,1))` |
+| Autovetor (eigenvector) | Vetor não nulo que a matriz multiplica por um escalar. | `m$vetores[, 1]` |
+| Autovalor (eigenvalue) | Fator associado à direção. Para S, é a variância do escore unitário correspondente. | `m$autovalores` |
+| Decomposição espectral | Fatoração de uma matriz simétrica em direções ortonormais e autovalores. | `eigen(cov(z))` |
+| SVD | Fatoração de Z em duas bases ortonormais e uma diagonal não negativa. | `svd(z)` |
+| Valor singular | Raiz de um autovalor de $Z^\top Z$. | `svd(z)$d` |
+| Posto (rank) | Número de direções linearmente independentes. | `qr(z)$rank` |
+| Traço (trace) | Soma da diagonal de uma matriz quadrada. | `sum(diag(cov(z)))` |
+
+## Interpretação
+
+| Termo | Ideia e definição | Exemplo em R |
+|---|---|---|
+| Componente principal (PC) | Combinação linear de variância máxima sob as restrições de norma e ortogonalidade. | `z %*% m$vetores[, 1]` |
+| Carga (loading) | Aqui é o peso na coluna de rotação. Algumas fontes usam a correlação. Confira a convenção. | `m$vetores` |
+| Escore (score) | Coordenada assinada de uma observação no eixo. | `m$escores["B", 1]` |
+| Projeção (projection) | Sombra perpendicular em um subespaço. | `projecao(folhas, 45)$pontos` |
+| Inércia (inertia) | Dispersão total. Aqui usamos a soma das variâncias amostrais. | `sum(m$autovalores)` |
+| Contribuição | Participação relativa de uma variável ou observação na formação de um eixo. | `indicadores(m)$contrib_obs` |
+| Cosseno quadrado (cos²) | Fração da distância quadrática representada no eixo. | `indicadores(m)$cos2_obs` |
+| Reconstrução | Projeção devolvida às unidades originais. | `reconstruir_dados(m, 1)` |
+| Resíduo (residual) | Diferença entre valor observado e reconstruído. | `avaliar_reconstrucao(m, 1)$residuos` |
+| RMSE | Raiz da média dos erros quadráticos, por célula neste curso. | `avaliar_reconstrucao(m, 1)$rmse` |
+
+[Voltar à trilha](index.html#trilha) · [Perguntas frequentes](apendices.html#duvidas)

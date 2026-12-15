@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** O código da flor identifica a linha e a espécie contextualiza a análise. Apenas quatro medidas são ativas.
+
+```{r resposta1}
+names(entrada$x)
+```
+
+**2.** O importador interrompe a leitura para evitar associar resultados ao indivíduo errado. Confira a chave na origem.
+
+```{r resposta2}
+anyDuplicated(rownames(entrada$x))
+```
+
+**3.** Use a primeira posição em que o acumulado alcança a meta. Aqui são três componentes.
+
+```{r resposta3}
+which(modelo$variancia$acumulada >= 99)[1]
+```
+
+**4.** Compare a parcela retida e o RMSE padronizado. A perda aumenta ao reduzir k.
+
+```{r resposta4}
+sapply(1:2, function(k) avaliar_reconstrucao(modelo, k)$rmse)
+```
+
+**5.** Compare os autovalores das mesmas medidas com o mesmo preparo. A identificação das linhas não altera o espectro.
+
+```{r resposta5}
+all.equal(modelo$autovalores, pca_svd(flores, TRUE)$autovalores)
+```
+
+</details>
+

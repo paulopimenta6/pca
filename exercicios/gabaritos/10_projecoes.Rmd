@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Some os desvios e divida pela raiz de dois. O sinal negativo indica o lado da origem.
+
+```{r resposta1}
+projecao(folhas, 45)$escores[1]
+```
+
+**2.** A distância é a norma do resíduo e vale aproximadamente 0,707.
+
+```{r resposta2}
+sqrt(sum(residuo^2))
+```
+
+**3.** Seu vetor é (1, 0), portanto conserva o comprimento centrado.
+
+```{r resposta3}
+projecao(folhas, 0)$escores
+```
+
+**4.** Os escores trocam de sinal, mas as sombras não mudam.
+
+```{r resposta4}
+all.equal(projecao(folhas, 45)$pontos, projecao(folhas, 225)$pontos)
+```
+
+**5.** A soma é 2, quatro vezes a variância descartada de 0,5.
+
+```{r resposta5}
+projecao(folhas, 45)$erro
+```
+
+</details>
+

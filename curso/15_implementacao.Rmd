@@ -1,0 +1,61 @@
+---
+title: "Da conta manual a duas funções"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "15_implementacao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 4 · Construção da PCA &nbsp; / &nbsp; Aula 15 de 24</p>
+
+**Ao final desta aula** você transformará a receita numérica em código reutilizável e testará duas implementações.
+
+**Ponto de partida** Tenha a aula 14 como referência. Uma lista em R reúne objetos diferentes acessíveis por `$`.
+
+Abra [o script desta aula](scripts/15_implementacao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Escreva uma primeira versão
+
+Comece com dados completos e colunas numéricas. Cada linha da função corresponde a uma etapa anterior. O argumento `escalar` seleciona a régua apropriada. A última expressão da função é o que ela devolve.
+
+```{r receita}
+```
+
+Os campos `values` e `vectors` são pareados por posição. A primeira coluna dos vetores usa o primeiro valor. Na última linha, a multiplicação calcula todos os escores.
+
+## Separe preparo, decomposição e saída
+
+A versão do projeto divide o trabalho em três funções. `preparar_pca` verifica os valores e guarda médias e escalas. `pca_manual` resolve o problema espectral. `montar_pca` associa nomes, calcula escores e organiza a tabela de variâncias. Leia as definições efetivamente carregadas.
+
+```{r funcoes}
+```
+
+Com mais colunas que linhas, a versão econômica guarda no máximo o menor dos dois tamanhos. `pmax` limita a zero pequenas raízes negativas produzidas por arredondamento de uma matriz semidefinida positiva. Não use esse recurso para encobrir uma matriz de entrada inválida.
+
+## Verifique por outro caminho
+
+```{r metodo_svd}
+```
+
+`nu = 0` dispensa o armazenamento de U, pois já temos Z e V. `alinhar` inverte cada coluna cujo produto interno com a referência é negativo. Compare também a reconstrução, que independe desses sinais.
+
+**Erro frequente.** Recalcular as médias em dados novos desloca o sistema de coordenadas. Guarde o ajuste junto dos escores.
+
+**Em resumo.** As duas funções compartilham entradas e saídas, mas resolvem o problema por operações distintas.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "15_implementacao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 4](referencias.html#m4) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="14_pca_manual.html">← Uma PCA completa com lápis e R</a><a href="16_prcomp.html">Leia o resultado de prcomp →</a></nav>

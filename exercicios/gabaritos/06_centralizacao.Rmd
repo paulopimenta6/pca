@@ -1,0 +1,35 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Subtraia (6, 3) de (5, 3). O resultado é (−1, 0).
+
+```{r resposta1}
+z["B", ]
+```
+
+**2.** Basta somar a mesma média a cada coluna.
+
+```{r resposta2}
+sweep(z, 2, mu, "+")
+```
+
+**3.** Há uma unidade horizontal e duas verticais. A distância é a raiz de cinco em ambos os casos.
+
+```{r resposta3}
+c(dist(x)[1], dist(z)[1])
+```
+
+**4.** O cálculo da variância já desconta a média. Subtrair uma constante não o afeta.
+
+```{r resposta4}
+rbind(apply(x, 2, var), apply(z, 2, var))
+```
+
+**5.** A média de 1, 2 e 4 é 7/3. Subtrair 2,33 deixa cerca de 0,00333.
+
+```{r resposta5}
+a <- c(1, 2, 4)
+mean(a - round(mean(a), 2))
+```
+
+</details>
+

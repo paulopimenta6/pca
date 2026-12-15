@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Padronizar garante ausência de influência extrema?
+
+2. Por que o terceiro valor singular da tabela aumentada é nulo?
+
+3. Inverta as duas colunas de uma base ortonormal. O plano muda?
+
+4. Como repetir exatamente o mesmo sorteio?
+
+5. É obrigatório haver normalidade multivariada?
+

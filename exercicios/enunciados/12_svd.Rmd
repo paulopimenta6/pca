@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual é a soma dos quadrados dos valores singulares?
+
+2. Qual é o primeiro desvio-padrão dos escores?
+
+3. Como verificar a ortonormalidade de U?
+
+4. Duplique a largura. Qual será o posto?
+
+5. Qual o posto máximo de 4 indivíduos centrados em 10 medidas?
+

@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** D e E somam 12. Logo, o índice vale 6 para ambas.
+
+```{r resposta1}
+folhas[tamanho == 6, ]
+```
+
+**2.** Tamanho 4 mais forma 2 resulta em 6 cm.
+
+```{r resposta2}
+tamanho[3] + forma[3]
+```
+
+**3.** Cinco. Identificar unicamente as linhas não permite reconstruir a largura sem informação adicional.
+
+```{r resposta3}
+length(unique(folhas$comprimento))
+```
+
+**4.** Divida 2,25 pela soma 2,5. O resultado é 0,9.
+
+```{r resposta4}
+var(tamanho) / (var(tamanho) + var(forma))
+```
+
+**5.** Dobrar todos os pesos quadruplica a variância. Sem limitar o comprimento dos pesos, o objetivo cresceria indefinidamente.
+
+```{r resposta5}
+var(2 * tamanho) / var(tamanho)
+```
+
+</details>
+

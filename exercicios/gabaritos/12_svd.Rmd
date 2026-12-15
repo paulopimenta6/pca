@@ -1,0 +1,36 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** É 20, igual à soma dos quadrados das dez entradas de Z.
+
+```{r resposta1}
+c(sum(f$d^2), sum(z^2))
+```
+
+**2.** Divida a maior intensidade pela raiz de quatro.
+
+```{r resposta2}
+f$d[1] / sqrt(4)
+```
+
+**3.** A transposta multiplicada por U gera a identidade, salvo arredondamento.
+
+```{r resposta3}
+round(crossprod(f$u), 8)
+```
+
+**4.** Ainda há só duas direções independentes. A terceira intensidade é numericamente nula.
+
+```{r resposta4}
+extra <- cbind(z, z[, 2])
+qr(extra)$rank
+svd(extra)$d
+```
+
+**5.** O limite é três devido à soma nula das linhas.
+
+```{r resposta5}
+min(4 - 1, 10)
+```
+
+</details>
+

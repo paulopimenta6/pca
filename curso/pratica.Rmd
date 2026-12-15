@@ -1,0 +1,64 @@
+---
+title: "Laboratório de projetos"
+lang: pt-BR
+---
+
+Escolha uma análise. Escreva sua própria conclusão antes de ler a solução. Os três relatórios incluem tabelas, gráficos, métodos e informações da sessão R.
+
+## Flores · Sua primeira análise
+
+Reproduza a análise das 150 flores com as quatro medidas em centímetros. Descreva o papel da largura da sépala, compare a escala natural com a padronizada e verifique se a duplicação aparente muda a conclusão.
+
+[Abrir o relatório de iris](analise_iris.html) · [Rever a exploração](17_exploracao.html)
+
+## Qualidade do ar · Projeto final
+
+1. Escreva uma pergunta sobre associações ambientais. Consulte a origem de cada coluna.
+2. Faça uma tabela com dias completos e incompletos por mês. Explique a representatividade de junho.
+3. Compare covariância e correlação. Declare uma meta de reconstrução antes de olhar as parcelas.
+4. Apresente dois gráficos e descreva o que distingue as datas. Verifique a qualidade de representação de cada medida.
+5. Compare dois e três eixos. Recalcule após imputação por mediana e discuta a direção da mudança.
+6. Termine com uma limitação temporal e uma pergunta que exigiria outros dados.
+
+[Abrir o relatório de airquality](analise_airquality.html) · [Rever a aula guiada](22_airquality.html)
+
+## Seu CSV · Da importação ao relatório
+
+Abra o projeto no RStudio. Adapte esta chamada na raiz. O exemplo usa os nomes das medidas na ordem do arquivo e produz `resultados/estudo_flores.html`.
+
+```r
+source("ferramentas/relatorio.R")
+gerar_relatorio(
+  arquivo = "dados/iris_exemplo.csv",
+  variaveis = c("Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"),
+  id = "id", auxiliares = "Species",
+  sep = ",", dec = ".", ausentes = "completos",
+  centrar = TRUE, padronizar = TRUE, k = 2,
+  nome = "estudo_flores",
+  pergunta = "Como combinar medidas de sépalas e pétalas?",
+  unidades = rep("cm", 4)
+)
+```
+
+- Use `id = ""` para numerar as linhas automaticamente e `auxiliares = character()` para ignorar colunas de contexto.
+- Informe `sep = ";"` e `dec = ","` para arquivos que seguem essa convenção. Salve o arquivo em UTF-8 e marque ausências com campo vazio ou NA.
+- Use `ausentes = "erro"` para interromper a análise se houver lacunas, `"completos"` para exclusão por linha ou `"mediana"` como cenário de comparação.
+- Mantenha `centrar = TRUE` para estudar variância. O modo sem centralização exige `padronizar = FALSE` e interpreta energia em relação ao zero.
+- Passe uma unidade por variável. Escolha k entre 1 e o menor valor entre o total de linhas utilizadas e o número de medidas.
+- Troque `nome` para preservar análises anteriores. Com o mesmo nome, os arquivos gerados são atualizados. Guarde as fontes e confira os IDs antes de distribuir tabelas.
+
+[Ver o modelo preenchido](modelo_pca.html) · [Voltar à aula 24](24_projeto_independente.html)
+
+## Critérios de autoavaliação
+
+Atribua até dois pontos a cada uma das cinco dimensões. Dê zero se ausente, um se apenas descrita e dois se sustentada por evidências reproduzíveis.
+
+| Dimensão | Evidência esperada |
+|---|---|
+| Pergunta e dados | População, unidades, período e observações incluídas |
+| Preparo | Diagnóstico, ausências e justificativa da escala |
+| Cálculo | Espectro, retenção e verificação da reconstrução |
+| Interpretação | Gráficos, orientação das direções e limitação das inferências |
+| Reprodutibilidade | Script limpo, parâmetros, versão do R e alternativa de sensibilidade |
+
+Se alguma dimensão ficou com zero, refaça essa etapa e anote como a conclusão mudou.

@@ -1,0 +1,100 @@
+## Diagnóstico dos dados
+
+```{r preparar, echo=FALSE}
+m <- pca_svd(base$x, padronizar, centrar)
+eixos <- validar_k(k, length(m$autovalores))
+rotulo <- if (centrar) "variância" else "energia em relação à origem"
+erros <- avaliar_reconstrucao(m, k)
+repetidas <- sum(duplicated(base$x))
+formatar <- function(x, casas = 2) formatC(x, digits = casas, format = "f", decimal.mark = ",")
+exportar(m, k, nome, base$extras, base$excluidos)
+diagnostico <- data.frame(medida = names(base$x), unidade = unidades,
+                          ausentes = colSums(is.na(base$bruto)),
+                          media = colMeans(base$x), dp = apply(base$x, 2, sd),
+                          minimo = apply(base$x, 2, min), maximo = apply(base$x, 2, max),
+                          row.names = NULL)
+```
+
+Das **`r nrow(base$bruto)` linhas** recebidas, **`r nrow(base$x)`** entraram no ajuste. A tabela registra ausências antes do tratamento e estatísticas após o preparo. `r if (repetidas == 0) "Todas as combinações de medidas são distintas." else if (repetidas == 1) "Uma linha repete as medidas de outra. Ambas foram mantidas." else paste("Há", repetidas, "linhas com medidas já observadas. Todas foram mantidas.")`
+
+```{r tabela_dados, echo=FALSE}
+tabela(diagnostico)
+```
+
+### Relações entre medidas
+
+```{r correlacao, echo=FALSE}
+if (all(diagnostico$dp > 0)) {
+  tabela(cor(base$x))
+} else {
+  cat("Há medida constante. Sua correlação é indefinida.")
+}
+```
+
+```{r exploracao, echo=FALSE}
+if (ncol(base$x) <= 8) pairs(base$x, col = "#00685677", pch = 16, cex = .65)
+```
+
+## Método e decisão
+
+O ajuste usa a decomposição em valores singulares. `r if (padronizar) "As colunas foram centradas e divididas pelo desvio-padrão amostral. Cada uma começa com variância um." else if (centrar) "As colunas foram centradas em suas unidades originais." else "Sem centralização, o critério é a energia em relação a zero. As parcelas não medem variância em torno da média."`
+
+```{r tabela_espectro, echo=FALSE}
+tabela(m$variancia)
+```
+
+```{r grafico_espectro, echo=FALSE}
+if (centrar) grafico_variancia(m) else
+  barplot(m$variancia$percentual, names.arg = m$variancia$eixo, ylab = "Energia (%)")
+```
+
+A retenção de **`r if (k == 1) "uma componente" else paste(k, "componentes")`** preserva **`r formatar(m$variancia$acumulada[k])`%** da `r rotulo`. Os mapas abaixo mostram os dois primeiros eixos do ajuste completo para exploração, mesmo quando a reconstrução usa outro número de eixos.
+
+## Coeficientes e escores
+
+Cada coluna da primeira tabela contém os pesos de uma combinação linear. A segunda mostra as primeiras coordenadas dos indivíduos. A escolha de sinal pode inverter simultaneamente uma coluna nas duas tabelas.
+
+```{r pesos, echo=FALSE}
+tabela(m$vetores)
+```
+
+```{r coordenadas, echo=FALSE}
+tabela(head(data.frame(base$extras, m$escores, check.names = FALSE)))
+```
+
+```{r plano, echo=FALSE}
+tema()
+ver_escores(m, grupos)
+```
+
+```{r relacoes, echo=FALSE}
+if (centrar) {
+  a <- indicadores(m)
+  if (ncol(a$correlacoes) >= 2 && all(diagnostico$dp > 0)) circulo(m)
+}
+```
+
+```{r contribuicoes, echo=FALSE}
+if (centrar) {
+  i <- intersect(eixos, seq_len(ncol(a$cos2_var)))
+  tabela(cbind(a$contrib_var[, i, drop = FALSE],
+               qualidade = rowSums(a$cos2_var[, i, drop = FALSE])))
+}
+```
+
+`r if (centrar) "As colunas CP acima repartem 100% do peso quadrático de cada direção ativa. A última coluna soma as correlações ao quadrado nos eixos retidos. Valores próximos de um indicam boa representação. Variáveis constantes têm correlação indefinida."`
+
+## Perda na reconstrução
+
+O RMSE global é **`r signif(erros$rmse, 4)`** na escala do ajuste. A tabela seguinte usa as unidades originais e permite localizar a medida mais prejudicada. Os erros são calculados sobre os próprios dados ajustados.
+
+```{r erros, echo=FALSE}
+tabela(data.frame(medida = names(base$x), unidade = unidades,
+                  RMSE = erros$por_variavel, row.names = NULL))
+```
+
+```{r perdas, echo=FALSE}
+todos <- seq_along(m$autovalores)
+tabela(data.frame(k = todos, rmse = vapply(todos, function(i)
+  avaliar_reconstrucao(m, i)$rmse, numeric(1))), 5)
+```

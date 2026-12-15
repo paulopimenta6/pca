@@ -1,0 +1,13 @@
+name: "pca-em-r"
+output_dir: "_site"
+new_session: true
+output:
+  html_document:
+    theme: null
+    highlight: tango
+    math_method: mathml
+    self_contained: false
+    css: estilo.css
+    includes:
+      before_body: _menu.html
+      after_body: _rodape.html

@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual é a soma dos cinco valores?
+
+2. Troque o último valor por 13. Quanto cresce a média?
+
+3. Compare `4 + 6 / 2` com `(4 + 6) / 2`.
+
+4. Como conferir se `Comprimentos` e `comprimentos` são o mesmo nome?
+
+5. Qual arquivo abrir depois de mudar a pasta de lugar?
+

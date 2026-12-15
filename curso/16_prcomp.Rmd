@@ -1,0 +1,68 @@
+---
+title: "Leia o resultado de prcomp"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "16_prcomp.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 4 · Construção da PCA &nbsp; / &nbsp; Aula 16 de 24</p>
+
+**Ao final desta aula** você identificará o significado de cada campo do ajuste oficial e conferirá os resultados anteriores.
+
+**Ponto de partida** Use a distinção entre variância e desvio-padrão. Leia também `?prcomp`.
+
+Abra [o script desta aula](scripts/16_prcomp.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Como pedir a mesma análise?
+
+```{r ajuste}
+```
+
+`center` subtrai as médias. `scale.`, com ponto no fim, decide se o R divide pelos desvios-padrão. O método é SVD. `summary` mostra o desvio-padrão, a fração de variância e sua soma acumulada. A saída usa PC, abreviação inglesa de componente principal.
+
+## Interprete cada campo
+
+```{r campos}
+```
+
+`center` guarda as médias. `scale` vale FALSE quando não houve divisão. Cada coluna de `rotation` é uma direção. O quadrado de `sdev` fornece os autovalores. Cada linha de `x` descreve uma folha no novo sistema. Compare os sinais com a aula 14 antes de interpretar um valor negativo.
+
+## Três caminhos e uma conferência
+
+```{r comparar_metodos}
+```
+
+`predict` recebe a linha B nas unidades originais e aplica o preparo salvo. Os escores reproduzem a segunda linha do ajuste, pois essa folha participou da análise.
+
+## Reduza a saída
+
+```{r truncar}
+```
+
+`rank.` limita o número de direções devolvidas. `tol` descarta desvios-padrão menores ou iguais à fração especificada do primeiro. Aqui o segundo é um terço do primeiro. Ao calcular a parcela explicada, use como referência o total do ajuste completo.
+
+**Erro frequente.** Usar `sdev` diretamente para obter as proporções troca variâncias por raízes quadradas.
+
+**Em resumo.** Verifique dados, escala, direções e escores antes de interpretar o gráfico.
+
+## Desafio do módulo
+
+Refaça a PCA das folhas com padronização pelos três métodos. Compare direções, espectros e porcentagens e explique por que a escala muda os valores absolutos.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "16_prcomp.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 4](referencias.html#m4) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="15_implementacao.html">← Da conta manual a duas funções</a><a href="17_exploracao.html">Conheça as 150 flores →</a></nav>

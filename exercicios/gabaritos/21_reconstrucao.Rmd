@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Os índices 5, 10 e seguintes selecionam dez exemplares de cada grupo.
+
+```{r resposta1}
+table(iris$Species[fora])
+```
+
+**2.** O segundo é a raiz do primeiro. Verifique a identidade na mesma escala.
+
+```{r resposta2}
+c(avaliacao$mse, avaliacao$rmse^2)
+```
+
+**3.** Ordene os erros por medida. O resultado combina a perda relativa e o desvio original.
+
+```{r resposta3}
+sort(avaliacao$por_variavel, decreasing = TRUE)
+```
+
+**4.** Sim. O centro já foi calculado no treino. Preserve a estrutura de tabela.
+
+```{r resposta4}
+projetar_dados(ajuste, teste[1, , drop = FALSE], 2)
+```
+
+**5.** O maior erro absoluto deve ficar próximo da precisão da máquina.
+
+```{r resposta5}
+max(abs(as.matrix(flores) - reconstruir_dados(m, 4)))
+```
+
+</details>
+

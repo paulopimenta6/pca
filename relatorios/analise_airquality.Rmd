@@ -1,0 +1,63 @@
+---
+title: "Ozônio e meteorologia em Nova York"
+lang: pt-BR
+output:
+  html_document:
+    theme: null
+    math_method: mathml
+    self_contained: true
+---
+
+## Pergunta e cobertura
+
+Quais condições aparecem juntas nos dias de maio a setembro de 1973? As [medições de airquality](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/airquality.html) incluem ozônio em Roosevelt Island, radiação em Central Park, vento e temperatura em LaGuardia. As janelas de horário também diferem. Os rótulos são datas. Mês e dia foram excluídos das medidas ativas.
+
+```{r inicio, include=FALSE}
+source("R/iniciar.R", local = TRUE)
+source("R/relatorios.R", local = TRUE)
+ok <- complete.cases(ambiente)
+base <- list(x = ar, bruto = ambiente, extras = data.frame(mes = airquality$Month[ok],
+             row.names = rownames(ar)), excluidos = rownames(ambiente)[!ok])
+grupos <- NULL
+nome <- "analise_airquality"
+centrar <- padronizar <- TRUE
+k <- 3
+unidades <- c("ppb", "Langleys", "mph", "°F")
+```
+
+```{r meses, echo=FALSE}
+tabela(as.data.frame.matrix(table(mes = airquality$Month,
+         situacao = ifelse(ok, "completo", "incompleto"))))
+```
+
+Há 42 dias incompletos. Em dois dias faltam tanto ozônio quanto radiação. O ajuste principal usa dias completos para manter os valores observados. Só 9 dias de junho permanecem. A amostra final pode super-representar padrões de outros meses.
+
+```{r corpo, child="relatorios/_analise.Rmd"}
+```
+
+## Comparação de decisões
+
+CP1 reúne temperatura e ozônio em oposição ao vento. CP2 se relaciona sobretudo à radiação solar. O plano preserva 81,36% da dispersão padronizada e atende à exploração visual. Para a reconstrução adotamos a meta didática de 90%, alcançada com três eixos. A inclusão de CP3 reduz o RMSE do vento de aproximadamente 1,78 para 0,55 mph. O ganho para ozônio é menor.
+
+```{r comparacao, echo=FALSE}
+alternativa <- pca_svd(imputar_mediana(ambiente), TRUE)
+tabela(rbind(completos = m$variancia$acumulada,
+             mediana = alternativa$variancia$acumulada,
+             sem_padronizar = pca_svd(ar)$variancia$acumulada) |>
+         t() |> data.frame())
+```
+
+Cada linha representa o número de componentes acumuladas. A imputação por medianas inclui os 153 dias, mas contrai parte da dispersão e altera associações. Sem padronizar, a radiação solar domina numericamente a covariância. As parcelas entre escalas usam totais diferentes.
+
+## Observações a revisar e conclusão
+
+```{r residuos, echo=FALSE}
+pior <- head(sort(avaliar_reconstrucao(m, 2)$por_linha, decreasing = TRUE))
+tabela(cbind(ar[names(pior), ], erro_quadratico = pior))
+```
+
+Os maiores resíduos do plano indicam combinações difíceis de resumir. O ozônio apresenta uma cauda à direita. Os registros foram conservados porque não há demonstração de erro de coleta. A proximidade temporal entre dias pode criar dependência. As associações encontradas valem para a janela estudada e não estabelecem efeitos causais ou padrões anuais.
+
+```{r sessao, echo=FALSE}
+sessionInfo()
+```

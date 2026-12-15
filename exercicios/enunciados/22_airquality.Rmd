@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Em qual mês houve mais exclusões?
+
+2. Quantos dias perderam só a radiação?
+
+3. Em qual data ocorreu o máximo de ozônio entre os dias completos?
+
+4. Qual componente representa melhor a radiação?
+
+5. Quanto se ganha ao incluir a terceira componente?
+

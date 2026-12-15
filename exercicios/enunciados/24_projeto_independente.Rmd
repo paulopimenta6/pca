@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quais campos devem ficar fora de x no CSV de exemplo?
+
+2. O que acontece se um ID se repetir?
+
+3. Como guardar pelo menos 99% da variância neste CSV?
+
+4. Como estimar o custo de passar de dois para um eixo?
+
+5. Que teste confirma a coerência do CSV com a base interna?
+

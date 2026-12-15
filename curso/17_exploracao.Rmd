@@ -1,0 +1,61 @@
+---
+title: "Conheça as 150 flores"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "17_exploracao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 5 · Interpretação &nbsp; / &nbsp; Aula 17 de 24</p>
+
+**Ao final desta aula** você fará uma auditoria dos dados antes de escolher as variáveis ativas.
+
+**Ponto de partida** Leia o dicionário de `?iris` e reveja as unidades da aula 3.
+
+Abra [o script desta aula](scripts/17_exploracao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Formule a pergunta
+
+Podemos resumir quatro medidas florais em um desenho plano mantendo a maior parte de sua variação relativa? O primeiro passo é examinar as medições. A tabela reúne 50 exemplares de cada uma de três espécies, medidos em centímetros. Use `Species` somente para contextualizar o desenho depois do ajuste.
+
+```{r inspecionar}
+```
+
+`duplicated` marca as ocorrências posteriores de uma linha. A busca de trás para frente encontra também a primeira. O operador lógico `|` combina os dois testes. As linhas 102 e 143 coincidem nas quatro medidas. Não há identificador que prove uma duplicação do mesmo indivíduo. Mantenha as duas e registre a decisão.
+
+## Observe as distribuições
+
+```{r distribuicoes}
+```
+
+Procure a separação entre pétalas curtas e longas no histograma. Na caixa, a linha central indica a mediana. O intervalo entre os quartis cobre a metade central dos valores. Pontos além dos bigodes são candidatos à investigação. Um valor raro pode ser biologicamente plausível.
+
+## Compare pares
+
+```{r pares_flores}
+```
+
+Leia a célula que cruza comprimento e largura da pétala. A correlação de aproximadamente 0,963 sugere redundância linear. Observe também se a tendência é igual em cada região da nuvem. A PCA resumirá a estrutura global.
+
+A primeira componente centrada concentra 92,46%. Quando as medidas começam com variância igual, a parcela cai para 72,96%. Para a pergunta sobre variação relativa manteremos a versão padronizada. Para erro em centímetros, a análise centrada seria uma comparação relevante.
+
+**Erro frequente.** Um percentual maior em outra escala não prova uma análise superior. O total de variância de referência mudou.
+
+**Em resumo.** Defina a pergunta, registre unidades, verifique a integridade e escolha a métrica antes de decidir quantas dimensões utilizar.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "17_exploracao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 5](referencias.html#m5) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="16_prcomp.html">← Leia o resultado de prcomp</a><a href="18_retencao.html">Quantas componentes guardar? →</a></nav>

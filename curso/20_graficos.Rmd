@@ -1,0 +1,72 @@
+---
+title: "Leia mapas de indivíduos e variáveis"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "20_graficos.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 5 · Interpretação &nbsp; / &nbsp; Aula 20 de 24</p>
+
+**Ao final desta aula** você interpretará escores, setas e contribuições sem misturar suas escalas.
+
+**Ponto de partida** Reveja contribuição e qualidade na aula anterior. Observe os títulos e as unidades de cada desenho.
+
+Abra [o script desta aula](scripts/20_graficos.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Encontre indivíduos próximos
+
+```{r mapa}
+```
+
+Leia primeiro o gráfico sem rótulos. Pontos próximos têm coordenadas parecidas no plano. Distâncias nas componentes omitidas ainda podem separá-los. Agora veja as espécies. Setosa se destaca e as outras duas se sobrepõem parcialmente. As cores foram acrescentadas depois do ajuste.
+
+Passe o cursor para identificar cada flor. Arraste uma área para ampliar e dê um duplo clique para voltar.
+
+```{r especies, echo=FALSE, fig.height=5.7}
+```
+
+## Mude de plano
+
+```{r outras_vistas}
+```
+
+Compare CP1 × CP2 com CP2 × CP3 usando a mesma métrica por unidade. As escalas visíveis se ajustam à nuvem. Leia as variâncias antes de atribuir importância a uma separação visual.
+
+```{r pares, echo=FALSE, fig.height=5.7}
+```
+
+## Leia o círculo de correlações
+
+```{r variaveis}
+```
+
+Cada seta termina nas correlações com CP1 e CP2. Comprimento próximo a um indica boa representação no plano. As duas medidas de pétala apontam em sentidos similares. A largura da sépala se destaca em CP2. Aproximar correlação por cosseno do ângulo só é razoável quando as duas setas estão bem representadas.
+
+## Junte as duas perspectivas
+
+```{r conjunto}
+```
+
+No biplot, as coordenadas são repartidas entre indivíduos e vetores. Com `scale = 0` os pontos preservam as coordenadas dos escores. Com `scale = 1` as intensidades são transferidas às variáveis. Leia os eixos próprios de cada conjunto. Uma distância entre uma seta e uma flor não é uma métrica de semelhança.
+
+**Erro frequente.** Separação visual em um mapa exploratório não comprova a capacidade de classificar novas flores.
+
+**Em resumo.** Comece pelos mapas separados. Use o biplot como síntese depois de entender a escala.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "20_graficos.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 5](referencias.html#m5) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="19_interpretacao.html">← Quem define o eixo e quem ele representa?</a><a href="21_reconstrucao.html">Volte às medidas e projete novas flores →</a></nav>

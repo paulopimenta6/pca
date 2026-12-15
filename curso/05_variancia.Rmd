@@ -1,0 +1,56 @@
+---
+title: "Medir a dispersão"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "05_variancia.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 2 · Fundamentos estatísticos &nbsp; / &nbsp; Aula 05 de 24</p>
+
+**Ao final desta aula** você calculará e interpretará a variância amostral e o desvio-padrão.
+
+**Ponto de partida** Relembre como somar com `sum` e contar com `length`.
+
+Abra [o script desta aula](scripts/05_variancia.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Por que a média sozinha é insuficiente?
+
+As amostras (5, 6, 7) e (1, 6, 11) têm média 6. A segunda se espalha muito mais. Para quantificar esse espalhamento, tome a distância de cada valor ao centro. Primeiro conserve os sinais.
+
+```{r desvios}
+```
+
+A barra em $\bar x$ indica média. O índice $i$ percorre as folhas. Os desvios −2, −1, 0, 1 e 2 se cancelam. Os quadrados 4, 1, 0, 1 e 4 somam 10. Eles dão mais peso a valores afastados.
+
+## Qual divisor usar?
+
+$$s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2$$
+
+Quando conhecemos quatro desvios, o quinto já está determinado pela soma zero. Restam quatro graus de liberdade. Para observações independentes da mesma distribuição com variância finita, o divisor $n-1$ corrige o viés de estimar a média na própria amostra. Para descrever o conjunto inteiro como população, podemos usar $n$.
+
+```{r divisores}
+```
+
+A variância amostral é 2,5 cm². A raiz quadrada, aproximadamente 1,58 cm, recupera a unidade da medição. `var` e `sd` usam o divisor amostral. Essa é também a convenção adotada aqui para a PCA.
+
+**Erro frequente.** A raiz da média dos quadrados dos desvios e a média dos desvios absolutos são medidas diferentes.
+
+**Em resumo.** Vamos procurar direções em que os escores tenham grande variância.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "05_variancia.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 2](referencias.html#m2) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="04_reducao.html">← Dois números podem virar um?</a><a href="06_centralizacao.html">Levar a origem ao centro →</a></nav>

@@ -1,0 +1,63 @@
+---
+title: "Quantas componentes guardar?"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "18_retencao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 5 · Interpretação &nbsp; / &nbsp; Aula 18 de 24</p>
+
+**Ao final desta aula** você confrontará quatro critérios de retenção e explicará uma escolha.
+
+**Ponto de partida** Parta das quatro variáveis quantitativas de iris padronizadas. Use o espectro completo como referência.
+
+Abra [o script desta aula](scripts/18_retencao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## O que cada eixo acrescenta?
+
+```{r espectro}
+```
+
+A curva da primeira figura acumula as parcelas individuais. A segunda, o gráfico de sedimentação ou scree plot, mostra as variâncias. Procure o ponto em que novos eixos acrescentam pouco. O cotovelo é uma leitura visual e pode ser ambíguo. Aqui o primeiro eixo retém 72,96% e os dois primeiros 95,81%.
+
+## Dois critérios dão respostas diferentes
+
+```{r criterios}
+```
+
+Para ilustrar um orçamento de perda de até 5% da variância, selecionamos dois eixos. Já o critério de Kaiser guarda autovalores acima de um na matriz de correlação, a variância média de uma medida padronizada. Ele conservaria apenas o primeiro. O erro por célula na escala padronizada cai de 0,518 para 0,204 ao incluir CP2.
+
+## Compare com ruído
+
+A análise paralela pergunta se o autovalor de cada posição supera o que obteríamos em tabelas sem associação linear populacional. Para cada repetição gere 150 linhas e quatro colunas normais independentes. Calcule a matriz de correlação e ordene seus autovalores. Reúna os mil valores de cada posição e encontre o percentil 95.
+
+```{r ruido}
+```
+
+A primeira raiz observada, cerca de 2,92, supera o corte simulado. A segunda, cerca de 0,91, fica abaixo. Essa referência depende do modelo nulo e da amostra. O percentil do ruído e a porcentagem acumulada de variância medem coisas diferentes.
+
+## Registre a decisão
+
+Para desenhar as flores em um plano preservando ao menos 95% da dispersão padronizada, use duas componentes. Registre que Kaiser e a simulação favorecem uma direção predominante. A segunda ajuda a representar a largura da sépala, como veremos na próxima aula.
+
+**Erro frequente.** O menor erro no próprio conjunto sempre favorece manter todas as dimensões. É preciso explicitar o custo de guardar mais eixos.
+
+**Em resumo.** Escolha k para um objetivo e apresente a evidência contrária.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "18_retencao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 5](referencias.html#m5) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="17_exploracao.html">← Conheça as 150 flores</a><a href="19_interpretacao.html">Quem define o eixo e quem ele representa? →</a></nav>

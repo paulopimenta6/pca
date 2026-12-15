@@ -1,0 +1,71 @@
+---
+title: "Por que a PCA encontra a melhor reta?"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "13_otimizacao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 4 · Construção da PCA &nbsp; / &nbsp; Aula 13 de 24</p>
+
+**Ao final desta aula** você demonstrará a relação entre máxima variância, mínimos quadrados ortogonais e autovetores.
+
+**Ponto de partida** Use a matriz centrada Z e a covariância S. Veja as derivadas no apêndice se for seu primeiro contato.
+
+Abra [o script desta aula](scripts/13_otimizacao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Derive a função a maximizar
+
+Escolha pesos $v$ de norma um. Os escores $t=Zv$ têm média zero, pois cada coluna de Z tem média zero. A variância amostral desses escores é
+
+$$s_t^2=\frac{t^\top t}{n-1}=\frac{v^\top Z^\top Z v}{n-1}=v^\top S v.$$
+
+Para um vetor qualquer não nulo, a divisão por $v^\top v$ dá o quociente de Rayleigh. Isso equivale a normalizar o vetor antes da projeção.
+
+```{r rayleigh}
+```
+
+## Introduza a restrição
+
+Escreva $L(v,\lambda)=v^\top S v-\lambda(v^\top v-1)$. O multiplicador $\lambda$ impõe norma um. A derivada em relação a v deve se anular num extremo. Pela simetria de S, obtemos $2Sv-2\lambda v=0$. Logo $Sv=\lambda v$.
+
+Por que escolher o maior autovalor? Expanda $v$ na base ortonormal de autovetores. Com coeficientes $a_j$, a variância é $\sum_j a_j^2\lambda_j$. Como $\sum_j a_j^2=1$, essa média ponderada não supera o maior autovalor. A primeira direção alcança o limite. Ao exigir ortogonalidade às anteriores, a mesma prova seleciona as seguintes.
+
+## Por que o erro cai?
+
+A projeção e o resíduo formam um ângulo reto. Somando Pitágoras sobre as linhas, a energia total se divide em energia capturada e erro quadrático. A norma de Frobenius ao quadrado soma os quadrados de todas as células.
+
+$$\|Z-ZV_kV_k^\top\|_F^2=\|Z\|_F^2-(n-1)\sum_{j=1}^k\lambda_j$$
+
+A expressão à direita usa os primeiros k autovetores. Para um k fixo, capturar a maior soma de variâncias minimiza o erro quadrático nessa escala.
+
+```{r minimos}
+```
+
+## E a regressão linear?
+
+`lm(largura ~ comprimento)` estima largura a partir do comprimento, minimizando resíduos verticais. Sua inclinação é $2/2{,}5=0{,}8$. A PCA nas unidades originais trata os dois eixos simetricamente. Para as folhas a inclinação é 1. Compare a orientação dos segmentos nos dois desenhos.
+
+```{r retas, echo=FALSE, fig.height=5.7}
+```
+
+**Erro frequente.** A melhor reta depende da função de perda. Uma PCA que preserva a variância pode ser inadequada para prever uma resposta específica.
+
+**Em resumo.** O problema de otimização leva naturalmente à decomposição espectral.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "13_otimizacao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 4](referencias.html#m4) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="12_svd.html">← Como a SVD reorganiza os dados</a><a href="14_pca_manual.html">Uma PCA completa com lápis e R →</a></nav>

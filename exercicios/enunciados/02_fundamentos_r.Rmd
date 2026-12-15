@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Selecione a folha E.
+
+2. Calcule as larguras em milímetros.
+
+3. Quantas folhas têm largura maior ou igual a 3?
+
+4. Inverta a ordem sem alterar os dados.
+
+5. Por que deixar `NA` em vez de substituir por zero?
+

@@ -1,0 +1,15 @@
+---
+title: "Apêndices matemáticos"
+lang: pt-BR
+---
+
+Use estes textos conforme a necessidade. Acompanhe os símbolos com a tabela de cinco folhas da [aula 14](14_pca_manual.html).
+
+```{r fundamentos, child="apendices/fundamentos.Rmd"}
+```
+
+```{r demonstracoes, child="apendices/demonstracoes.Rmd"}
+```
+
+```{r duvidas, child="apendices/duvidas.Rmd"}
+```

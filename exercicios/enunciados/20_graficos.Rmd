@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quanta variância aparece em CP2 × CP3?
+
+2. Qual medida tem seta mais curta em CP1 × CP2?
+
+3. As medidas de pétala apontam em sentidos semelhantes?
+
+4. Compare os centros dos escores por espécie.
+
+5. Quais medidas estão acima da contribuição média de CP1?
+

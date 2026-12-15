@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** As duas variâncias somam 5 cm². Esse número é o traço.
+
+```{r resposta1}
+sum(diag(s))
+```
+
+**2.** Cada produto muda de sinal e os desvios-padrão permanecem iguais.
+
+```{r resposta2}
+cor(z[, 1], -z[, 2])
+```
+
+**3.** A covariância se torna a variância. O quociente vale um para uma coluna não constante.
+
+```{r resposta3}
+cor(z[, 1], z[, 1])
+```
+
+**4.** A covariância multiplica por dez. A correlação permanece igual.
+
+```{r resposta4}
+c(cov(10 * z[, 1], z[, 2]), cor(10 * z[, 1], z[, 2]))
+```
+
+**5.** Cada medida é perfeitamente correlacionada consigo mesma, desde que tenha variância positiva.
+
+```{r resposta5}
+diag(cor(folhas))
+```
+
+</details>
+

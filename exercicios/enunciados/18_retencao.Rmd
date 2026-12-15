@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quantos eixos atingem 99%?
+
+2. Quanto se perde no plano?
+
+3. Por que o ponto de corte de Kaiser é um?
+
+4. Repita a simulação com outra semente.
+
+5. Qual a redução no erro ao passar de dois para três eixos?
+

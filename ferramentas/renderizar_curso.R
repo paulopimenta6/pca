@@ -1,0 +1,10 @@
+# Renderiza as fontes, sem depender dos objetos salvos no RStudio.
+source("R/iniciar.R", local = TRUE)
+source("ferramentas/capa.R", local = TRUE)
+source("ferramentas/relatorio.R", local = TRUE)
+desenhar_capa()
+rmarkdown::render_site("curso", quiet = TRUE)
+renderizar_relatorio("analise_iris")
+renderizar_relatorio("analise_airquality")
+gerar_relatorio(nome = "modelo_pca", unidades = rep("cm", 4))
+source("ferramentas/publicar_local.R", local = TRUE)

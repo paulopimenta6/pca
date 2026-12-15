@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Por que impor norma unitária?
+
+2. Qual o valor mínimo do quociente de Rayleigh?
+
+3. Verifique a inclinação da regressão.
+
+4. Qual o erro para a direção secundária?
+
+5. Se mantivermos as duas direções, qual será o erro?
+

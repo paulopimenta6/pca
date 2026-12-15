@@ -1,0 +1,38 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Não. Médias, desvios e correlações também mudam com extremos.
+
+```{r resposta1}
+c(cor(folhas)[1, 2], cor(mudada)[1, 2])
+```
+
+**2.** A terceira coluna é duas vezes a primeira. Só duas direções independentes permanecem.
+
+```{r resposta2}
+qr(cbind(curva, dobro = 2 * u))$rank
+```
+
+**3.** A ordem dos vetores não afeta o projetor.
+
+```{r resposta3}
+v <- pca_svd(flores, TRUE)$vetores[, 1:2]
+distancia_subespaco(v, v[, 2:1])
+```
+
+**4.** Reinicialize a semente antes do sorteio e conserve o algoritmo e a versão do R.
+
+```{r resposta4}
+set.seed(7)
+a <- sample.int(5, replace = TRUE)
+set.seed(7)
+identical(a, sample.int(5, replace = TRUE))
+```
+
+**5.** A decomposição algébrica exige dados apropriados e finitos. A normalidade pode entrar em modelos de inferência, mas não é condição para calcular os eixos.
+
+```{r resposta5}
+pca_svd(curva)$autovalores
+```
+
+</details>
+

@@ -1,0 +1,66 @@
+---
+title: "Seu primeiro cálculo em R"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "01_ambiente.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 1 · R e dimensionalidade &nbsp; / &nbsp; Aula 01 de 24</p>
+
+**Ao final desta aula** você conseguirá executar uma linha, reconhecer a saída e repetir a experiência em uma sessão limpa.
+
+**Ponto de partida** Basta saber abrir um arquivo. Reserve uma pasta para extrair o projeto inteiro.
+
+Abra [o script desta aula](scripts/01_ambiente.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## O que é possível reproduzir?
+
+Imagine que um colega encontra o resultado 6 no seu caderno. Sem os números e a operação, ele não consegue conferir a resposta. Um script guarda essa sequência de instruções.
+
+Instale o [R](https://cran.r-project.org/) para seu sistema e depois o [RStudio Desktop](https://posit.co/download/rstudio-desktop/). O R faz os cálculos. O RStudio organiza o trabalho. Abra `pca.Rproj` com dois cliques. Na aba Files você deverá ver `R`, `curso` e `dados`.
+
+Na aba Console, digite `source("ferramentas/instalar_pacotes.R")` uma vez, com internet. Isso verifica as bibliotecas necessárias e instala as ausentes. O operador `::` acessa uma função de um pacote sem carregar todos os seus nomes. Para consultar uma função, digite `?mean` ou `help("mean")`.
+
+## Localize os dados
+
+Na aba Source, abra o script e use Ctrl+Enter (Cmd+Enter no macOS) sobre cada linha. O símbolo `>` pertence ao console. Digite somente a expressão à direita dele.
+
+```{r localizacao}
+```
+
+O nome da pasta depende do computador. `TRUE` confirma que o arquivo é visível a partir dessa pasta. Se aparecer `FALSE`, reabra o projeto pela raiz. Um caminho relativo acompanha a pasta quando você a move.
+
+## Sua primeira pergunta
+
+Qual é o comprimento médio de cinco folhas? Some os comprimentos e divida pela quantidade. Os parênteses garantem que a soma aconteça antes da divisão.
+
+```{r primeira}
+```
+
+`c` reúne os números. A seta `<-` atribui esse conjunto ao nome da esquerda. `print` exibe o resultado também quando o arquivo inteiro é executado com `source`. O indicador `[1]` marca a posição inicial impressa. As duas contas dão 6 cm.
+
+## Confirme de novo
+
+Use Session → Restart R. Desative a restauração de .RData nas opções do RStudio e execute o script inteiro. A aba Environment deve voltar a listar os objetos criados pelo próprio arquivo. Do terminal, `Rscript --vanilla scripts/01_ambiente.R` ignora o histórico da sessão.
+
+**Erro frequente.** Se o console mostrar `+`, procure parênteses ou aspas abertos. Escape cancela uma entrada incompleta. Se aparecer “objeto não encontrado”, confira maiúsculas e execute a linha de atribuição.
+
+**Em resumo.** Um resultado verificável começa com dados acessíveis, instruções na ordem correta e uma sessão conhecida.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "01_ambiente.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 1](referencias.html#m1) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="index.html">← Início</a><a href="02_fundamentos_r.html">Da primeira linha à tabela →</a></nav>

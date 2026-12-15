@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Glossário de PCA</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="estilo.css" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+
+
+<header id="top" class="topo">
+<a href="index.html" class="marca"><span>∿</span> PCA em R</a>
+<nav><a href="index.html#trilha">Aulas</a><a href="pratica.html">Projetos</a><a href="glossario.html">Glossário</a><a href="apendices.html">Teoria</a><a href="referencias.html">Fontes</a></nav>
+</header>
+<main>
+
+
+<h1 class="title toc-ignore">Glossário de PCA</h1>
+
+
+
+<p>Leia a coluna central para recordar o conceito e use a última como
+uma pequena experiência. Nas expressões abaixo, execute primeiro
+<code>source("R/iniciar.R")</code>, seguido de
+<code>m &lt;- pca_svd(folhas)</code> e <code>z &lt;- m$z</code>.</p>
+<div id="medidas-e-preparo" class="section level2">
+<h2>Medidas e preparo</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Termo</th>
+<th>Ideia e definição</th>
+<th>Exemplo em R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observação (observation)</td>
+<td>Unidade estudada. Cada linha contém suas p coordenadas.</td>
+<td><code>folhas["A", ]</code></td>
+</tr>
+<tr class="even">
+<td>Dimensionalidade (dimensionality)</td>
+<td>Número de coordenadas ativas por indivíduo, aqui p = 2.</td>
+<td><code>ncol(folhas)</code></td>
+</tr>
+<tr class="odd">
+<td>Centroide (centroid)</td>
+<td>Vetor de médias, aqui (6, 3).</td>
+<td><code>colMeans(folhas)</code></td>
+</tr>
+<tr class="even">
+<td>Centralização (centering)</td>
+<td>Subtrair o centroide de cada linha.</td>
+<td><code>centralizar_dados(folhas)</code></td>
+</tr>
+<tr class="odd">
+<td>Variância (variance)</td>
+<td>Soma de desvios quadráticos dividida por n − 1 na amostra.</td>
+<td><code>var(folhas[, 1])</code></td>
+</tr>
+<tr class="even">
+<td>Desvio-padrão (standard deviation)</td>
+<td>Raiz da variância, na unidade original.</td>
+<td><code>sd(folhas[, 1])</code></td>
+</tr>
+<tr class="odd">
+<td>Padronização (standardization)</td>
+<td>Centrar e dividir pelo desvio amostral de cada coluna.</td>
+<td><code>scale(folhas)</code></td>
+</tr>
+<tr class="even">
+<td>Covariância (covariance)</td>
+<td>Soma de produtos centrados dividida por n − 1.</td>
+<td><code>cov(folhas)</code></td>
+</tr>
+<tr class="odd">
+<td>Correlação (correlation)</td>
+<td>Covariância de duas colunas padronizadas, entre −1 e 1.</td>
+<td><code>cor(folhas)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="geometria-e-decomposição" class="section level2">
+<h2>Geometria e decomposição</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Termo</th>
+<th>Ideia e definição</th>
+<th>Exemplo em R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vetor (vector)</td>
+<td>Lista ordenada de coordenadas de um ponto ou direção.</td>
+<td><code>c(1, 1)</code></td>
+</tr>
+<tr class="even">
+<td>Matriz (matrix)</td>
+<td>Arranjo retangular com n linhas e p colunas.</td>
+<td><code>as.matrix(folhas)</code></td>
+</tr>
+<tr class="odd">
+<td>Transposta (transpose)</td>
+<td>Troca os índices de linha e coluna.</td>
+<td><code>t(z)</code></td>
+</tr>
+<tr class="even">
+<td>Norma (norm)</td>
+<td>Comprimento. Na norma euclidiana, raiz da soma dos quadrados.</td>
+<td><code>sqrt(sum(z[1, ]^2))</code></td>
+</tr>
+<tr class="odd">
+<td>Produto interno (inner product)</td>
+<td>Soma de produtos coordenada a coordenada.</td>
+<td><code>sum(z[1, ] * z[2, ])</code></td>
+</tr>
+<tr class="even">
+<td>Ortogonalidade (orthogonality)</td>
+<td>Produto interno zero.</td>
+<td><code>sum(c(1,1) * c(-1,1))</code></td>
+</tr>
+<tr class="odd">
+<td>Autovetor (eigenvector)</td>
+<td>Vetor não nulo que a matriz multiplica por um escalar.</td>
+<td><code>m$vetores[, 1]</code></td>
+</tr>
+<tr class="even">
+<td>Autovalor (eigenvalue)</td>
+<td>Fator associado à direção. Para S, é a variância do escore unitário
+correspondente.</td>
+<td><code>m$autovalores</code></td>
+</tr>
+<tr class="odd">
+<td>Decomposição espectral</td>
+<td>Fatoração de uma matriz simétrica em direções ortonormais e
+autovalores.</td>
+<td><code>eigen(cov(z))</code></td>
+</tr>
+<tr class="even">
+<td>SVD</td>
+<td>Fatoração de Z em duas bases ortonormais e uma diagonal não
+negativa.</td>
+<td><code>svd(z)</code></td>
+</tr>
+<tr class="odd">
+<td>Valor singular</td>
+<td>Raiz de um autovalor de
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Z</mi><mi>⊤</mi></msup><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z^\top Z</annotation></semantics></math>.</td>
+<td><code>svd(z)$d</code></td>
+</tr>
+<tr class="even">
+<td>Posto (rank)</td>
+<td>Número de direções linearmente independentes.</td>
+<td><code>qr(z)$rank</code></td>
+</tr>
+<tr class="odd">
+<td>Traço (trace)</td>
+<td>Soma da diagonal de uma matriz quadrada.</td>
+<td><code>sum(diag(cov(z)))</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="interpretação" class="section level2">
+<h2>Interpretação</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Termo</th>
+<th>Ideia e definição</th>
+<th>Exemplo em R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Componente principal (PC)</td>
+<td>Combinação linear de variância máxima sob as restrições de norma e
+ortogonalidade.</td>
+<td><code>z %*% m$vetores[, 1]</code></td>
+</tr>
+<tr class="even">
+<td>Carga (loading)</td>
+<td>Aqui é o peso na coluna de rotação. Algumas fontes usam a
+correlação. Confira a convenção.</td>
+<td><code>m$vetores</code></td>
+</tr>
+<tr class="odd">
+<td>Escore (score)</td>
+<td>Coordenada assinada de uma observação no eixo.</td>
+<td><code>m$escores["B", 1]</code></td>
+</tr>
+<tr class="even">
+<td>Projeção (projection)</td>
+<td>Sombra perpendicular em um subespaço.</td>
+<td><code>projecao(folhas, 45)$pontos</code></td>
+</tr>
+<tr class="odd">
+<td>Inércia (inertia)</td>
+<td>Dispersão total. Aqui usamos a soma das variâncias amostrais.</td>
+<td><code>sum(m$autovalores)</code></td>
+</tr>
+<tr class="even">
+<td>Contribuição</td>
+<td>Participação relativa de uma variável ou observação na formação de
+um eixo.</td>
+<td><code>indicadores(m)$contrib_obs</code></td>
+</tr>
+<tr class="odd">
+<td>Cosseno quadrado (cos²)</td>
+<td>Fração da distância quadrática representada no eixo.</td>
+<td><code>indicadores(m)$cos2_obs</code></td>
+</tr>
+<tr class="even">
+<td>Reconstrução</td>
+<td>Projeção devolvida às unidades originais.</td>
+<td><code>reconstruir_dados(m, 1)</code></td>
+</tr>
+<tr class="odd">
+<td>Resíduo (residual)</td>
+<td>Diferença entre valor observado e reconstruído.</td>
+<td><code>avaliar_reconstrucao(m, 1)$residuos</code></td>
+</tr>
+<tr class="even">
+<td>RMSE</td>
+<td>Raiz da média dos erros quadráticos, por célula neste curso.</td>
+<td><code>avaliar_reconstrucao(m, 1)$rmse</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="index.html#trilha">Voltar à trilha</a> · <a
+href="apendices.html#duvidas">Perguntas frequentes</a></p>
+</div>
+
+</main><footer><a href="index.html">PCA em R</a> &nbsp;·&nbsp; Aprendizado aberto em português &nbsp;·&nbsp; <a href="#top">Voltar ao início ↑</a></footer>
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

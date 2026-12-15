@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual é o primeiro desvio-padrão?
+
+2. Que campo contém pesos para a largura?
+
+3. Remova os escores do objeto. O que resta?
+
+4. Compare os três espectros padronizados.
+
+5. Como saber se a projeção está correta?
+

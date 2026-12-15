@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Confira a raiz 4,5 com o determinante.
+
+2. Encontre a imagem de (−1, 1).
+
+3. Qual parte da variação cabe ao maior eixo?
+
+4. O vetor (2, 2) também serve?
+
+5. O que ocorre se S for a identidade?
+

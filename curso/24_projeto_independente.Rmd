@@ -1,0 +1,76 @@
+---
+title: "Analise seu próprio CSV"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "24_projeto_independente.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 6 · Aplicação e autonomia &nbsp; / &nbsp; Aula 24 de 24</p>
+
+**Ao final desta aula** você produzirá um relatório reproduzível e saberá quais decisões precisa documentar.
+
+**Ponto de partida** Comece pelo CSV de exemplo. Tenha uma pergunta, um identificador por linha e pelo menos duas medidas quantitativas.
+
+Abra [o script desta aula](scripts/24_projeto_independente.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## 1 · Conheça o arquivo
+
+Abra `dados/iris_exemplo.csv` como texto. A primeira linha contém os nomes das colunas. Cada linha seguinte representa uma flor. Use `sep = ","` e `dec = "."` para este arquivo. Em planilhas brasileiras, examine se o separador é ponto e vírgula e a vírgula marca decimais.
+
+```{r importar}
+```
+
+`bruto` preserva as colunas antes do tratamento. `x` contém as linhas utilizáveis. `extras` mantém a correspondência das variáveis auxiliares. `excluidos` registra os IDs descartados. Não use números de matrícula ou códigos de região como medidas contínuas.
+
+## 2 · Faça o diagnóstico antes do ajuste
+
+```{r diagnostico}
+```
+
+Confira unidades e datas, distribuições, valores impossíveis e repetidos. Se uma coluna for constante, procure um problema de coleta. Se aparecer texto numa coluna numérica, confira o separador decimal. Remover linhas ou preencher lacunas exige uma justificativa. O modo `"erro"` interrompe a importação com ausências. `"mediana"` serve para comparação de sensibilidade.
+
+## 3 · Ajuste, interprete e reconstrua
+
+```{r analisar}
+```
+
+Neste caso, o plano preserva cerca de 95,81%. Em outros dados, investigue de novo a retenção e as variáveis prejudicadas. Para dados sem centralização, a decomposição mede energia em relação à origem escolhida. Evite chamá-la de variância explicada em torno da média.
+
+## 4 · Renderize o relatório
+
+Na raiz do projeto, execute `source("ferramentas/relatorio.R")`. Em seguida rode a chamada abaixo no console. Ela está protegida por `interactive()` para que a geração das aulas não dispare outra renderização.
+
+```{r gerar_relatorio}
+```
+
+O arquivo `resultados/minha_analise.html` acompanha tabelas, figuras e modelo salvo. Para trocar a base, edite `arquivo` e `variaveis` e passe o novo ID e auxiliares. O [guia de projetos](pratica.html) descreve todos os argumentos. Conserve o CSV original e escolha um nome distinto para cada cenário.
+
+## 5 · Escreva sua conclusão
+
+Redija a pergunta, o recorte, as decisões de preparo, a parcela retida, as variáveis relacionadas a cada eixo e os erros nas unidades originais. Compare pelo menos uma decisão alternativa. Identifique uma pergunta que os dados não podem responder.
+
+**Erro frequente.** Copiar o texto sobre flores para um conjunto diferente perde o significado das medidas. Reveja as unidades e o contexto.
+
+**Em resumo.** Um relatório completo permite reconstruir tanto as operações quanto os motivos das escolhas.
+
+## Desafio final
+
+Repita a análise ambiental sem consultar a solução. Justifique os dias incluídos, compare duas e três componentes e documente como a imputação muda o resultado. Use o relatório resolvido como gabarito.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "24_projeto_independente.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 6](referencias.html#m6) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="23_limites.html">← Teste os limites da análise</a><a href="pratica.html">Projetos →</a></nav>

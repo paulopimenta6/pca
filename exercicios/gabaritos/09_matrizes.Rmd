@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Os dois quadrados somam 8. A norma é a raiz de oito.
+
+```{r resposta1}
+sqrt(sum(z[1, ]^2))
+```
+
+**2.** Divida por raiz de dois para obter uma direção de 45 graus.
+
+```{r resposta2}
+c(1, 1) / sqrt(2)
+```
+
+**3.** O segundo termo vale zero. Resta −0,6.
+
+```{r resposta3}
+sum(z["B", ] * u)
+```
+
+**4.** Cinco linhas por cinco colunas. Trata-se de produtos entre observações.
+
+```{r resposta4}
+dim(tcrossprod(z))
+```
+
+**5.** Sua norma vale zero e a divisão seria indefinida.
+
+```{r resposta5}
+sqrt(sum(c(0, 0)^2))
+```
+
+</details>
+

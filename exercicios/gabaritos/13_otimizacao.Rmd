@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Sem a restrição, multiplicar v por 10 multiplicaria a variância por 100.
+
+```{r resposta1}
+var(10 * folhas$comprimento) / var(folhas$comprimento)
+```
+
+**2.** A média ponderada também não pode ficar abaixo do menor autovalor, 0,5.
+
+```{r resposta2}
+min(eigen(s)$values)
+```
+
+**3.** Divida a covariância pela variância do preditor. O coeficiente é 0,8.
+
+```{r resposta3}
+coef(lm(largura ~ comprimento, data = folhas))
+```
+
+**4.** Sobram quatro vezes o primeiro autovalor, totalizando 18.
+
+```{r resposta4}
+projecao(folhas, 135)$erro
+```
+
+**5.** Toda a energia 20 é recuperada, resultando em zero.
+
+```{r resposta5}
+20 - 4 * sum(eigen(s)$values)
+```
+
+</details>
+

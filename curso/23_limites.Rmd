@@ -1,0 +1,66 @@
+---
+title: "Teste os limites da análise"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "23_limites.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 6 · Aplicação e autonomia &nbsp; / &nbsp; Aula 23 de 24</p>
+
+**Ao final desta aula** você distinguirá uma direção estável de uma solução sensível a poucas observações.
+
+**Ponto de partida** Use a noção de projeção, o ajuste por SVD e o princípio de comparar modelos sob as mesmas unidades.
+
+Abra [o script desta aula](scripts/23_limites.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Um único ponto pode girar a reta
+
+```{r influencia}
+```
+
+A covariância depende de produtos de desvios. Um único valor distante afeta o centro e esses produtos. Mude a largura de E e descreva a inclinação. Antes de excluir um dado, diferencie erro de registro, valor raro e observação de outra população.
+
+```{r extremo, echo=FALSE, fig.height=5.7}
+```
+
+## Quando um plano não resume a estrutura
+
+```{r limites}
+```
+
+Na parábola, a primeira coordenada determina a segunda. Após padronizar, os dois autovalores são iguais até arredondamento. Nenhuma direção linear predomina. Duplicar uma medida com outra escala cria dependência linear e um valor singular quase zero. Colunas redundantes também dão peso adicional ao mesmo fenômeno.
+
+## Reamostre flores
+
+```{r repeticoes}
+```
+
+Cada repetição sorteia 150 linhas com reposição, estima novamente a escala e refaz a PCA. Alguns exemplares aparecem várias vezes. `alinhar` escolhe o sinal coerente para comparar coeficientes. Os quantis 2,5%, 50% e 97,5% resumem a variação empírica.
+
+A primeira linha mede a distância de Frobenius entre os projetores dos dois planos $VV^\top$. Um valor zero indica o mesmo subespaço. A mediana próxima de 0,05 sugere que o plano varia pouco sob este esquema. Raízes próximas podem produzir eixos individuais instáveis mesmo com um plano estável. Essa simulação ilustra sensibilidade sob reamostragem de linhas e não corrige viés de seleção.
+
+## Escolha a ferramenta pela pergunta
+
+A PCA resume variação linear. A regressão modela uma resposta. A análise fatorial especifica fatores latentes e variâncias específicas. O agrupamento busca uma partição de indivíduos. Um gráfico de PCA pode ajudar a explorar essas perguntas, mas não as resolve sozinho.
+
+**Erro frequente.** Reamostrar dias isolados pode destruir dependência temporal. Em séries, defina blocos e a estrutura temporal antes de propor inferência.
+
+**Em resumo.** Relate sensibilidade, possíveis distorções da amostra e alternativas de interpretação.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "23_limites.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 6](referencias.html#m6) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="22_airquality.html">← Projeto guiado de qualidade do ar</a><a href="24_projeto_independente.html">Analise seu próprio CSV →</a></nav>

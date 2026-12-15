@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** A quinta linha contém comprimento 8 e largura 4.
+
+```{r resposta1}
+dados[5, ]
+```
+
+**2.** Cada centímetro vale dez milímetros. A multiplicação opera em todas as posições.
+
+```{r resposta2}
+10 * dados$largura
+```
+
+**3.** Cada TRUE conta como um. B, D e E satisfazem o teste.
+
+```{r resposta3}
+sum(y >= 3)
+```
+
+**4.** O índice decrescente reorganiza apenas a tabela devolvida pela expressão.
+
+```{r resposta4}
+dados[5:1, ]
+```
+
+**5.** Zero seria uma medição observada e mudaria a média de 5 para aproximadamente 3,33.
+
+```{r resposta5}
+mean(c(4, 0, 6))
+```
+
+</details>
+

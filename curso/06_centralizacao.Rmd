@@ -1,0 +1,57 @@
+---
+title: "Levar a origem ao centro"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "06_centralizacao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 2 · Fundamentos estatísticos &nbsp; / &nbsp; Aula 06 de 24</p>
+
+**Ao final desta aula** você centralizará várias medidas sem alterar as distâncias entre indivíduos.
+
+**Ponto de partida** Use as médias da aula 5. A primeira posição de cada par é o comprimento.
+
+Abra [o script desta aula](scripts/06_centralizacao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Onde fica o centro?
+
+O centroide tem uma coordenada por coluna. Comprimentos somam 30 e larguras somam 15. Divida por cinco para obter o ponto (6, 3). A folha A fica dois centímetros abaixo da média em cada medida.
+
+```{r subtrair}
+```
+
+A fórmula $z_{ij}=x_{ij}-\bar x_j$ indica qual média usar. O índice $j$ percorre as medidas e $i$ identifica a folha. A média de cada coluna se torna zero porque a soma dos desvios é zero.
+
+## Três conferências
+
+```{r conferir}
+```
+
+`sweep` aplica a operação “−” ao longo da margem 2, isto é, colunas. `scale` também registra a média em um atributo. A terceira comparação verifica todas as distâncias. De fato $(x_i-\mu)-(x_l-\mu)=x_i-x_l$ para qualquer par de linhas.
+
+Alterne a posição da origem e acompanhe a coordenada de A. Os eixos podem se reajustar. Use o desenho das setas como referência fixa.
+
+```{r centro, echo=FALSE, fig.height=5.7}
+```
+
+**Erro frequente.** Arredondar a média antes da subtração deixa um resíduo sistemático. Mantenha todos os dígitos durante as contas. Use `round` ao imprimir.
+
+**Em resumo.** Centrar permite tratar uma reta que atravessa a média como uma reta que passa pela origem.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "06_centralizacao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 2](referencias.html#m2) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="05_variancia.html">← Medir a dispersão</a><a href="07_covariancia.html">Como duas medidas variam juntas →</a></nav>

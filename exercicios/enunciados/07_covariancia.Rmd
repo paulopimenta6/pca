@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual é a soma da diagonal da covariância?
+
+2. Inverta o sinal da largura. Qual é a correlação?
+
+3. Se as duas colunas forem iguais, qual será a correlação?
+
+4. Converta só o comprimento para milímetros.
+
+5. Por que a diagonal da matriz de correlação é unitária?
+

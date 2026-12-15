@@ -1,0 +1,35 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** Some as parcelas individuais, aproximadamente 26,52%.
+
+```{r resposta1}
+sum(m$variancia$percentual[2:3])
+```
+
+**2.** Compare as somas de correlações quadráticas. O mínimo é do comprimento da sépala.
+
+```{r resposta2}
+sort(rowSums(a$cos2_var[, 1:2]))
+```
+
+**3.** Sim. O produto interno das setas é positivo e próximo da correlação observada.
+
+```{r resposta3}
+sum(a$correlacoes[3, 1:2] * a$correlacoes[4, 1:2])
+cor(flores[, 3], flores[, 4])
+```
+
+**4.** As médias de CP1 separam sobretudo setosa. A ordem pode inverter com o sinal do eixo.
+
+```{r resposta4}
+aggregate(m$escores[, 1:2], list(especie = iris$Species), mean)
+```
+
+**5.** Selecione as contribuições maiores que 25 sem transformar essa referência descritiva em teste de hipótese.
+
+```{r resposta5}
+names(which(a$contrib_var[, 1] > 25))
+```
+
+</details>
+

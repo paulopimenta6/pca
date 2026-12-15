@@ -1,0 +1,34 @@
+<details class="resposta"><summary>Conferir as cinco soluções comentadas</summary>
+
+**1.** A matriz perde posto e o determinante é zero.
+
+```{r resposta1}
+det(s - 4.5 * diag(2))
+```
+
+**2.** A saída vale metade da entrada. É a segunda direção.
+
+```{r resposta2}
+s %*% c(-1, 1)
+```
+
+**3.** A soma dos autovalores vale cinco. Divida 4,5 por cinco.
+
+```{r resposta3}
+max(lambda) / sum(lambda)
+```
+
+**4.** Sim, qualquer múltiplo não nulo continua autovetor. Para comparar dispersões, normalize-o.
+
+```{r resposta4}
+s %*% c(2, 2)
+```
+
+**5.** Todas as direções unitárias terão autovalor um. A primeira direção não é única.
+
+```{r resposta5}
+eigen(diag(2))
+```
+
+</details>
+

@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Faça os escores de D.
+
+2. Reconstrua C e compare com B.
+
+3. Troque o sinal de CP1. O que acontece?
+
+4. Repita a conta usando apenas CP2.
+
+5. Confira a fração perdida pelas distâncias.
+

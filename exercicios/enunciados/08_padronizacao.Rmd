@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Qual a nova variância do comprimento em mm?
+
+2. Qual a coordenada padronizada de C no comprimento?
+
+3. Qual a soma das variâncias padronizadas?
+
+4. Por que a medida constante exige revisão?
+
+5. Resolva o desafio para a largura.
+

@@ -1,0 +1,107 @@
+---
+title: "Uma PCA completa com lápis e R"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "14_pca_manual.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 4 · Construção da PCA &nbsp; / &nbsp; Aula 14 de 24</p>
+
+**Ao final desta aula** você resolverá o problema das cinco folhas, do primeiro dado até a última diferença de reconstrução.
+
+**Ponto de partida** Tenha papel à mão. Resolva cada etapa antes de revelar o resultado no console. Use as duas medidas em centímetros, sem padronizar.
+
+Abra [o script desta aula](scripts/14_pca_manual.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## 1 e 2 · Dados e médias
+
+Nossa pergunta é quanto da dispersão das cinco folhas sobrevive se guardarmos um único número por folha. Denote por X a matriz com cinco linhas e duas colunas. Some cada coluna e divida por cinco.
+
+$$X=\begin{bmatrix}4&1\\5&3\\6&2\\7&5\\8&4\end{bmatrix},\qquad \bar x=(30/5,\;15/5)=(6,3).$$
+
+```{r passo_dados}
+```
+
+## 3 e 4 · Centralização e covariância
+
+Subtraia 6 de cada comprimento e 3 de cada largura. Confira a soma das duas colunas. Agora multiplique a transposta pela matriz centrada. Na primeira diagonal entram 4 + 1 + 0 + 1 + 4. Na segunda entram 4 + 0 + 1 + 4 + 1. Fora da diagonal entra 4 + 0 + 0 + 2 + 2.
+
+$$Z=\begin{bmatrix}-2&-2\\-1&0\\0&-1\\1&2\\2&1\end{bmatrix},\qquad S=\frac{1}{4}\begin{bmatrix}10&8\\8&10\end{bmatrix}.$$
+
+```{r passo_cov}
+```
+
+## 5 e 6 · Polinômio e raízes
+
+Retire $\lambda$ dos elementos diagonais e iguale o determinante a zero. Expanda o quadrado para obter $\lambda^2-5\lambda+2{,}25=0$. O discriminante é $25-9=16$. As raízes são $(5+4)/2$ e $(5-4)/2$.
+
+```{r passo_raizes}
+```
+
+Os dois determinantes nulos confirmam que 4,5 e 0,5 são autovalores. A ordem decrescente define CP1 e CP2.
+
+## 7 · Direções
+
+Com 4,5, a equação da primeira linha é $-2a+2b=0$, portanto $b=a$. Com 0,5, temos $2a+2b=0$, portanto $b=-a$. Escolha (1,1) e (−1,1). Ambas as normas valem $\sqrt{2}$.
+
+```{r passo_direcoes}
+```
+
+Confirme que a diagonal vale um e os demais elementos valem zero. Não arredonde os pesos impressos ao reutilizá-los.
+
+## 8 · Um par de escores por folha
+
+Para B, os desvios são (−1,0). O primeiro produto interno vale $-1/\sqrt 2$ e o segundo $1/\sqrt 2$. Para C o primeiro coincide com B, enquanto o segundo troca de sinal. Faça as outras três linhas.
+
+```{r passo_escores}
+```
+
+As colunas de escores são as novas variáveis. Suas variâncias devem coincidir com os autovalores. A covariância entre elas é zero até a precisão da máquina.
+
+## 9 e 10 · Explicação e redução
+
+```{r passo_reducao}
+```
+
+A razão $4{,}5/(4{,}5+0{,}5)=0{,}9$ mede a parcela de variância retida. Guardamos cinco escores, além da direção e das médias necessárias para interpretá-los. Esse exemplo pequeno ensina a geometria, sem prometer economia de armazenamento.
+
+Alterne entre o plano original centrado e os pontos projetados. Veja as cinco posições se reduzirem a três posições distintas.
+
+```{r folhas, echo=FALSE, fig.height=5.7}
+```
+
+## 11 · Volta aos centímetros
+
+Multiplique cada escore pelo vetor unitário transposto. Essa operação retorna ao plano centrado. Some as duas médias nas respectivas colunas. Para B obtemos $(6-0{,}5,\;3-0{,}5)=(5{,}5,\;2{,}5)$.
+
+```{r passo_retorno}
+```
+
+## 12 · O que se perdeu?
+
+```{r passo_erro}
+```
+
+A fica sobre a reta. Cada uma das outras quatro folhas perde $0{,}5^2+0{,}5^2=0{,}5$ cm². O total é 2 cm². Dividindo pelas dez células, obtemos 0,2 cm². A raiz é cerca de 0,447 cm. Com os dois eixos recuperamos a tabela completa.
+
+**Erro frequente.** Preservar 90% da variância não significa reproduzir 90% das folhas exatamente. Apenas A foi recuperada sem erro relevante.
+
+**Em resumo.** Daqui em diante toda função de PCA poderá ser auditada com esta conta.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "14_pca_manual.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 4](referencias.html#m4) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="13_otimizacao.html">← Por que a PCA encontra a melhor reta?</a><a href="15_implementacao.html">Da conta manual a duas funções →</a></nav>

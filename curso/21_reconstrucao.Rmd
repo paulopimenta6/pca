@@ -1,0 +1,68 @@
+---
+title: "Volte às medidas e projete novas flores"
+lang: pt-BR
+---
+
+```{r preparacao, include=FALSE}
+raiz <- normalizePath("..")
+knitr::opts_knit$set(root.dir = raiz)
+knitr::opts_chunk$set(error = FALSE, message = FALSE, fig.width = 7.5,
+                      fig.height = 5, dpi = 115, out.width = "100%",
+                      fig.align = "center", collapse = FALSE)
+options(width = 74, digits = 5)
+knitr::read_chunk(file.path(raiz, "scripts", "21_reconstrucao.R"))
+```
+
+```{r inicio, include=FALSE}
+```
+
+<p class="linha">Módulo 5 · Interpretação &nbsp; / &nbsp; Aula 21 de 24</p>
+
+**Ao final desta aula** você reconstruirá dados em centímetros e avaliará observações reservadas.
+
+**Ponto de partida** Conheça a diferença entre os pesos fixos e os escores de cada indivíduo.
+
+Abra [o script desta aula](scripts/21_reconstrucao.R) no projeto. Execute os blocos na ordem, começando por `source("R/iniciar.R")` na raiz.
+
+## Quanto custa guardar dois números?
+
+Para reverter a projeção, multiplique os primeiros k escores pelas direções transpostas. Se houve padronização, multiplique a coluna j por seu desvio original. Só depois adicione a média.
+
+$$\widehat Z_k=T_kV_k^\top,\qquad \widehat X_{ij}=\widehat Z_{ij}s_j+\bar x_j$$
+
+```{r reconstruir}
+```
+
+O erro por variável está em centímetros. O MSE global é a média dos quadrados de todas as diferenças **padronizadas**. O RMSE é sua raiz. A soma dos quadrados por linha ajuda a investigar quais flores foram mal representadas.
+
+```{r erros}
+```
+
+No controle, azul representa os valores reais das sépalas e laranja os reconstruídos. Com quatro eixos os conjuntos coincidem. Um erro muito pequeno ainda pode aparecer em ponto flutuante.
+
+```{r reconstrucao, echo=FALSE, fig.height=5.7}
+```
+
+## Avalie observações reservadas
+
+Separe cada quinta linha antes de estimar qualquer média. Como iris está ordenada por espécie, essa regra didática reserva dez de cada grupo. Fixe k em dois para ilustrar a projeção. Para estimar desempenho de uma escolha de k, selecione-o dentro do treino.
+
+```{r teste}
+```
+
+As funções utilizam as médias e os desvios das 120 flores de treino. Reestimar essas quantidades com as 30 flores reservadas mudaria o sistema de referência. Para uma comparação rigorosa, confira também as direções alinhadas por coluna como na aula 16.
+
+**Erro frequente.** Projeção de uma observação nova calcula coordenadas. O procedimento não prevê automaticamente sua espécie.
+
+**Em resumo.** O erro de reconstrução sempre deve vir acompanhado da escala e da população em que foi medido.
+
+## Desafio do módulo
+
+Prepare uma justificativa de duas componentes para iris. Inclua o gráfico, a parcela retida, a variável beneficiada pela segunda componente e o erro observado no conjunto reservado.
+
+```{r exercicios, child=file.path(raiz, "exercicios", c("enunciados", "gabaritos"), "21_reconstrucao.Rmd")}
+```
+
+**Para aprofundar** · [Fontes do módulo 5](referencias.html#m5) · [Glossário](glossario.html) · [Apêndices](apendices.html)
+
+<nav class="passos"><a href="20_graficos.html">← Leia mapas de indivíduos e variáveis</a><a href="22_airquality.html">Projeto guiado de qualidade do ar →</a></nav>

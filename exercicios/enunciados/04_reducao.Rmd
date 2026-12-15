@@ -1,0 +1,14 @@
+## Pratique
+
+Anote a previsão antes de rodar o código. Confira a justificativa depois de tentar.
+
+1. Quais outras folhas se confundem no índice de tamanho?
+
+2. Recupere o comprimento de C a partir dos índices.
+
+3. Se descartar a largura, quantos comprimentos distintos sobram?
+
+4. Qual a fração da soma das variâncias dos dois índices atribuída ao tamanho?
+
+5. Por que uma combinação com pesos arbitrariamente grandes seria problemática?
+
